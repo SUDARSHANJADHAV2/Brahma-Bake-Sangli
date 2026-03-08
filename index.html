@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brahma Bake Story | 100% Pure Veg Artisan Bakery, Sangli</title>
+<meta name="description" content="Brahma Bake Story – Sangli's finest 100% pure vegetarian artisan bakery. Freshly baked cakes, breads, cookies & custom orders for birthdays, weddings, corporate events.">
+<meta name="keywords" content="brahma bake sangli, pure veg bakery sangli, artisan bakery, cake shop sangli, bread sangli, birthday cake sangli">
+<meta property="og:title" content="Brahma Bake Story – Freshly Baked Happiness, Sangli">
+<meta property="og:description" content="100% Pure Veg Artisan Bakery in Sangli. Custom cakes, fresh breads, cookies. Order via WhatsApp!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,700&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════
+   CSS VARIABLES & RESET
+═══════════════════════════════════ */
+:root{
+  --cream:#FDF6EC; --warm:#FEFAF4; --gold:#C4922A; --gold-l:#E8B84B;
+  --brown:#5C3D1E; --brown-d:#3A2410; --brown-l:#8B6240;
+  --rose:#D4856A; --sage:#7A8C6E; --text:#2C1A0E; --text-l:#6B4C30;
+  --border:rgba(196,146,42,.2); --shadow:0 8px 40px rgba(92,61,30,.1);
+  --radius:5px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--text);font-family:'Outfit',sans-serif;overflow-x:hidden;cursor:none}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px}
+@media(max-width:768px){body{cursor:auto}}
+
+/* ═══ CURSOR ═══ */
+#cur,#cur-r{pointer-events:none;position:fixed;border-radius:50%;z-index:9999;top:0;left:0;transform:translate(-50%,-50%)}
+#cur{width:9px;height:9px;background:var(--gold);mix-blend-mode:multiply;transition:transform .1s}
+#cur-r{width:34px;height:34px;border:1.5px solid var(--gold);opacity:.5;z-index:9998;transition:all .14s ease}
+#cur-r.h{transform:translate(-50%,-50%) scale(2.2);opacity:.2}
+@media(max-width:768px){#cur,#cur-r{display:none}}
+
+/* ═══ TOAST ═══ */
+.toast{position:fixed;bottom:5.5rem;left:50%;transform:translateX(-50%) translateY(14px);background:var(--brown-d);color:white;padding:.75rem 1.6rem;border-radius:4px;font-size:.82rem;z-index:9000;opacity:0;transition:all .3s;border-left:3px solid var(--gold);white-space:nowrap;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ═══ TOP BAR ═══ */
+.top-bar{background:var(--brown-d);padding:.55rem 5%;display:flex;justify-content:space-between;align-items:center;font-size:.75rem;flex-wrap:wrap;gap:.5rem}
+.top-bar-l{color:rgba(255,255,255,.55);display:flex;gap:1.2rem;align-items:center}
+.top-bar-l span{display:flex;align-items:center;gap:.35rem}
+.top-bar-r{display:flex;gap:1rem;align-items:center}
+.top-bar-r a,.top-bar-r button{color:rgba(255,255,255,.6);text-decoration:none;background:none;border:none;font-family:'Outfit',sans-serif;font-size:.75rem;cursor:pointer;transition:color .25s;padding:0}
+.top-bar-r a:hover,.top-bar-r button:hover{color:white}
+.top-bar-r .sep{color:rgba(255,255,255,.25)}
+.top-bar-r .hi{color:var(--gold-l);font-weight:500}
+
+/* ═══ NAV ═══ */
+nav{position:fixed;top:32px;left:0;right:0;z-index:500;padding:1rem 5%;display:flex;align-items:center;justify-content:space-between;background:rgba(253,246,236,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:all .4s}
+nav.scrolled{top:0;padding:.75rem 5%;box-shadow:0 4px 30px rgba(92,61,30,.09)}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none}
+.logo-ic{width:38px;height:38px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.logo-tx span:first-child{display:block;font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;color:var(--brown-d)}
+.logo-tx span:last-child{display:block;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.nav-links{display:flex;gap:2rem;list-style:none;align-items:center}
+.nav-links a{text-decoration:none;color:var(--text-l);font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;font-weight:500;transition:color .3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:width .3s}
+.nav-links a:hover{color:var(--gold)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{background:var(--gold)!important;color:white!important;padding:.5rem 1.2rem;border-radius:3px;font-size:.75rem!important}
+.nav-cta::after{display:none!important}
+.nav-cta:hover{background:var(--brown-d)!important}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:24px;height:1.5px;background:var(--brown);transition:all .3s}
+@media(max-width:900px){.nav-links{display:none}.hamburger{display:flex}}
+
+/* ═══ MOBILE NAV ═══ */
+.mob-nav{display:none;position:fixed;inset:0;z-index:490;background:var(--cream);flex-direction:column;align-items:center;justify-content:center;gap:1.8rem;padding:2rem}
+.mob-nav.open{display:flex}
+.mob-nav a,.mob-nav button{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--brown);text-decoration:none;transition:color .3s;background:none;border:none;cursor:pointer;font-family:'Cormorant Garamond',serif}
+.mob-nav a:hover,.mob-nav button:hover{color:var(--gold)}
+.mob-close{position:absolute;top:1.5rem;right:5%;background:none;border:none;font-size:2rem;color:var(--brown);cursor:pointer}
+
+/* ═══ AUTH PANEL (slide-in) ═══ */
+.auth-panel{display:none;position:fixed;top:0;right:0;bottom:0;width:100%;max-width:400px;background:var(--cream);z-index:700;box-shadow:-8px 0 50px rgba(58,36,16,.2);flex-direction:column;overflow-y:auto}
+.auth-panel.open{display:flex}
+.ap-head{padding:1.8rem 2rem 1.2rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--cream);z-index:1}
+.ap-head h2{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;color:var(--brown-d)}
+.ap-close{background:none;border:none;font-size:1.6rem;cursor:pointer;color:var(--text-l);transition:color .2s;line-height:1}
+.ap-close:hover{color:var(--brown-d)}
+.ap-body{padding:1.8rem 2rem;flex:1}
+.ap-tabs{display:flex;gap:.3rem;background:rgba(92,61,30,.07);padding:.25rem;border-radius:4px;margin-bottom:1.8rem}
+.ap-tab{flex:1;padding:.48rem;text-align:center;border:none;background:transparent;cursor:pointer;font-family:'Outfit',sans-serif;font-size:.76rem;letter-spacing:.07em;text-transform:uppercase;font-weight:500;color:var(--text-l);border-radius:3px;transition:all .25s}
+.ap-tab.on{background:var(--gold);color:white}
+.ap-form{display:none}
+.ap-form.on{display:block}
+.f-field{margin-bottom:1.1rem}
+.f-field label{display:block;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-l);margin-bottom:.42rem;font-weight:500}
+.f-field input{width:100%;background:white;border:1.5px solid var(--border);padding:.78rem .95rem;border-radius:3px;font-family:'Outfit',sans-serif;font-size:.9rem;color:var(--text);outline:none;transition:border-color .3s}
+.f-field input:focus{border-color:var(--gold)}
+.f-field input::placeholder{color:rgba(92,61,30,.35)}
+.f-err{font-size:.74rem;color:#c0392b;margin-top:.35rem;display:none}
+.btn-full{width:100%;padding:.85rem;border:none;border-radius:3px;font-family:'Outfit',sans-serif;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center;gap:.5rem}
+.btn-gold-full{background:var(--gold);color:white}
+.btn-gold-full:hover{background:var(--brown-d)}
+.ap-hint{font-size:.74rem;color:var(--text-l);text-align:center;margin-top:1rem;line-height:1.6}
+.ap-divider{display:flex;align-items:center;gap:.8rem;margin:1.3rem 0;color:var(--text-l);font-size:.72rem}
+.ap-divider::before,.ap-divider::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* MY ACCOUNT view */
+.my-account{display:none}
+.my-account.on{display:block}
+.acct-hero{background:linear-gradient(135deg,var(--brown-d),var(--brown));border-radius:6px;padding:1.5rem;color:white;margin-bottom:1.5rem;text-align:center}
+.acct-hero .av{width:56px;height:56px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:700;color:white;margin:0 auto .8rem}
+.acct-hero h3{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700}
+.acct-hero p{font-size:.78rem;opacity:.7;margin-top:.2rem}
+.orders-list{display:flex;flex-direction:column;gap:.85rem}
+.order-item{background:var(--warm);border:1px solid var(--border);border-radius:4px;padding:1rem 1.1rem}
+.oi-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem}
+.oi-id{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-l)}
+.oi-status{font-size:.64rem;font-weight:600;padding:.2rem .6rem;border-radius:10px;text-transform:uppercase;letter-spacing:.06em}
+.st-pending{background:rgba(232,184,75,.15);color:#9a6c0c}
+.st-confirmed{background:rgba(76,175,122,.15);color:#2a7a4a}
+.st-ready{background:rgba(90,156,232,.15);color:#2a5a9a}
+.st-delivered{background:rgba(196,146,42,.12);color:var(--gold)}
+.st-cancelled{background:rgba(200,50,50,.12);color:#c03030}
+.oi-item{font-size:.9rem;font-weight:600;color:var(--brown-d)}
+.oi-meta{font-size:.74rem;color:var(--text-l);margin-top:.2rem}
+.empty-orders{text-align:center;padding:2rem;color:var(--text-l);font-size:.88rem}
+
+/* ═══ BUTTONS ═══ */
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.8rem;border-radius:3px;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;text-decoration:none;transition:all .3s;border:2px solid transparent;cursor:pointer;font-family:'Outfit',sans-serif}
+.btn-gold{background:var(--gold);color:white;border-color:var(--gold)}
+.btn-gold:hover{background:var(--brown-d);border-color:var(--brown-d);transform:translateY(-2px)}
+.btn-out{background:transparent;color:var(--brown);border-color:var(--border)}
+.btn-out:hover{border-color:var(--brown);transform:translateY(-2px)}
+
+/* ═══ HERO ═══ */
+#hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;padding-top:105px;overflow:hidden;position:relative}
+.hero-l{display:flex;flex-direction:column;justify-content:center;padding:5% 5% 5% 7%;position:relative;z-index:2}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(196,146,42,.1);border:1px solid var(--border);padding:.38rem .9rem;border-radius:20px;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:1.8rem;width:fit-content;animation:fadeUp .8s both}
+.hero-h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,5vw,5.2rem);font-weight:900;line-height:.95;color:var(--brown-d);margin-bottom:1.5rem;animation:fadeUp .9s .1s both}
+.hero-h1 em{color:var(--gold);font-style:italic}
+.hero-p{font-size:1rem;color:var(--text-l);line-height:1.8;max-width:420px;margin-bottom:2rem;font-weight:300;animation:fadeUp 1s .2s both}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;animation:fadeUp 1.1s .3s both}
+.hero-stats{display:flex;gap:2.5rem;margin-top:3rem;animation:fadeUp 1.2s .4s both}
+.stat-n{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--brown-d);line-height:1}
+.stat-l{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-l)}
+.hero-r{position:relative;background:var(--brown-d);overflow:hidden}
+.hero-r-bg{position:absolute;inset:0;background:linear-gradient(135deg,#5C3D1E,#3A2410 50%,#8B6240);display:flex;align-items:center;justify-content:center}
+.hero-cake{width:72%;max-width:380px;animation:float 3s ease-in-out infinite alternate;filter:drop-shadow(0 20px 40px rgba(0,0,0,.3))}
+@keyframes float{from{transform:translateY(0)}to{transform:translateY(-16px)}}
+.htag{position:absolute;bottom:14%;left:-8px;background:white;padding:.9rem 1.1rem;border-radius:4px;box-shadow:0 8px 28px rgba(0,0,0,.12);display:flex;align-items:center;gap:.7rem;animation:fadeUp 1.3s .5s both}
+.htag2{position:absolute;top:18%;right:6%;background:var(--gold);padding:.75rem 1rem;border-radius:4px;color:white;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-align:center;animation:fadeUp 1.4s .6s both;line-height:1.5}
+.h-ring{position:absolute;border-radius:50%;border:1px solid rgba(196,146,42,.15);animation:spin 22s linear infinite}
+.h-ring-1{width:480px;height:480px;top:-100px;right:-100px}
+.h-ring-2{width:280px;height:280px;bottom:-40px;left:28%;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:900px){#hero{grid-template-columns:1fr;min-height:auto}.hero-r{display:none}.hero-l{padding:4rem 6% 3rem}}
+
+/* ═══ MARQUEE ═══ */
+.marquee{background:var(--brown-d);padding:.85rem 0;overflow:hidden;white-space:nowrap}
+.marquee-i{display:inline-flex;gap:2.5rem;animation:mq 28s linear infinite}
+.marquee-i span{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.65);font-weight:500}
+.marquee-i .dot{color:var(--gold)}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ═══ SECTION HELPERS ═══ */
+section{position:relative;z-index:1}
+.s-label{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:.7rem;display:flex;align-items:center;gap:.6rem}
+.s-label::before{content:'';display:block;width:22px;height:1px;background:var(--gold)}
+.s-title{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,3.8vw,3.2rem);font-weight:700;color:var(--brown-d);line-height:1.1;margin-bottom:1rem}
+.s-title em{font-style:italic;color:var(--gold)}
+.s-body{font-size:.95rem;color:var(--text-l);line-height:1.85;font-weight:300;max-width:500px}
+.reveal{opacity:0;transform:translateY(36px);transition:all .7s cubic-bezier(.22,1,.36,1)}
+.reveal.vis{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+/* ═══ STORY ═══ */
+#story{padding:8rem 7%;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.story-vis{position:relative;padding-bottom:3.5rem;padding-right:2rem}
+.story-main{width:100%;aspect-ratio:4/5;background:linear-gradient(160deg,#8B6240,#5C3D1E 60%,#C4922A);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:5rem}
+.story-acc{position:absolute;right:-1rem;bottom:1rem;width:52%;background:var(--warm);border:1px solid var(--border);border-radius:4px;padding:1.3rem;box-shadow:var(--shadow);text-align:center}
+.story-acc .ico{font-size:2rem;margin-bottom:.4rem}
+.story-acc strong{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--brown-d);display:block}
+.story-acc p{font-size:.72rem;color:var(--text-l);line-height:1.5;margin-top:.2rem}
+.story-feats{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:1.5rem}
+.sf{background:var(--warm);border:1px solid var(--border);padding:1.1rem;border-radius:4px;transition:all .3s}
+.sf:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.sf .ico{font-size:1.2rem;margin-bottom:.4rem}
+.sf h4{font-size:.78rem;font-weight:600;color:var(--brown-d);margin-bottom:.2rem}
+.sf p{font-size:.72rem;color:var(--text-l);line-height:1.5}
+@media(max-width:900px){#story{grid-template-columns:1fr;gap:3rem}.story-vis{display:none}}
+
+/* ═══ MENU ═══ */
+#menu{background:var(--warm);padding:8rem 7%}
+.menu-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem;flex-wrap:wrap;gap:1.5rem}
+.tabs{display:flex;gap:.3rem;flex-wrap:wrap;background:rgba(92,61,30,.06);padding:.25rem;border-radius:4px;margin-top:1.2rem}
+.tab{padding:.45rem 1.1rem;border-radius:2px;border:none;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;font-weight:500;background:transparent;color:var(--text-l);transition:all .25s;font-family:'Outfit',sans-serif}
+.tab.on{background:var(--gold);color:white}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:1.4rem}
+.mc{background:white;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);transition:all .3s;display:none}
+.mc.on{display:block}
+.mc:hover{transform:translateY(-5px);box-shadow:0 14px 44px rgba(92,61,30,.13)}
+.mc-img{height:190px;display:flex;align-items:center;justify-content:center;font-size:3.8rem;position:relative}
+.mc-badge{position:absolute;top:.75rem;right:.75rem;background:var(--gold);color:white;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;padding:.22rem .55rem;border-radius:2px;font-weight:600}
+.veg-dot{position:absolute;top:.75rem;left:.75rem;width:17px;height:17px;border:2px solid #1a7a1a;border-radius:2px;display:flex;align-items:center;justify-content:center}
+.veg-dot::after{content:'';width:7px;height:7px;background:#1a7a1a;border-radius:50%}
+.mc-body{padding:1.1rem}
+.mc-body h3{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;color:var(--brown-d);margin-bottom:.25rem}
+.mc-body p{font-size:.75rem;color:var(--text-l);line-height:1.6;margin-bottom:.8rem}
+.mc-foot{display:flex;justify-content:space-between;align-items:center}
+.price{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:700;color:var(--gold)}
+.obtn{background:var(--brown-d);color:white;border:none;padding:.42rem .95rem;border-radius:2px;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;font-family:'Outfit',sans-serif;font-weight:500;transition:all .25s}
+.obtn:hover{background:var(--gold)}
+
+/* ═══ EVENTS ═══ */
+#events{padding:8rem 7%}
+.events-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+.ev-card{background:var(--warm);border:1px solid var(--border);border-radius:4px;padding:2.2rem;text-align:center;transition:all .35s;cursor:pointer;position:relative;overflow:hidden}
+.ev-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--gold);transform:scaleX(0);transition:transform .35s}
+.ev-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.ev-card:hover::before{transform:scaleX(1)}
+.ev-ico{font-size:2.8rem;margin-bottom:1rem}
+.ev-card h3{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--brown-d);margin-bottom:.5rem}
+.ev-card p{font-size:.8rem;color:var(--text-l);line-height:1.7;margin-bottom:1.2rem}
+.ev-tag{display:inline-block;background:rgba(196,146,42,.1);color:var(--gold);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;padding:.25rem .7rem;border-radius:20px;font-weight:600;border:1px solid var(--border)}
+@media(max-width:900px){.events-grid{grid-template-columns:1fr}}
+
+/* ═══ WHY ═══ */
+#why{padding:8rem 7%;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem}
+.wc{background:var(--warm);border:1px solid var(--border);padding:1.8rem;border-radius:4px;position:relative;overflow:hidden;transition:all .3s}
+.wc::before{content:'';position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .4s;z-index:0}
+.wc:hover::before{transform:scaleX(1)}
+.wc:hover h3,.wc:hover p,.wc:hover .wico{color:white}
+.wc>*{position:relative;z-index:1}
+.wico{font-size:1.8rem;margin-bottom:.8rem;transition:color .3s}
+.wc h3{font-size:.9rem;font-weight:600;color:var(--brown-d);margin-bottom:.4rem;transition:color .3s}
+.wc p{font-size:.76rem;color:var(--text-l);line-height:1.65;transition:color .3s}
+@media(max-width:900px){#why{grid-template-columns:1fr;gap:3rem}.why-grid{grid-template-columns:1fr}}
+
+/* ═══ REVIEWS ═══ */
+#reviews{background:var(--brown-d);padding:8rem 7%;overflow:hidden}
+#reviews .s-label{color:var(--gold-l)}
+#reviews .s-label::before{background:var(--gold-l)}
+#reviews .s-title{color:white}
+.rev-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem;flex-wrap:wrap;gap:1.5rem}
+.rev-avg{text-align:center;padding:1.5rem 2rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:4px}
+.rev-avg .big{font-family:'Cormorant Garamond',serif;font-size:3.5rem;font-weight:700;color:var(--gold-l);line-height:1}
+.rev-avg .stars-disp{color:var(--gold-l);font-size:1rem;margin:.3rem 0}
+.rev-avg p{font-size:.72rem;color:rgba(255,255,255,.4);letter-spacing:.1em;text-transform:uppercase}
+.rev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.4rem;margin-bottom:3rem}
+.rev-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);padding:1.8rem;border-radius:4px;transition:all .3s}
+.rev-card:hover{background:rgba(255,255,255,.09);transform:translateY(-4px)}
+.rev-stars{color:var(--gold-l);font-size:.9rem;margin-bottom:.9rem}
+.rev-txt{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-style:italic;color:rgba(255,255,255,.82);line-height:1.7;margin-bottom:1.2rem}
+.rev-info{display:flex;align-items:center;gap:.75rem}
+.rev-av{width:38px;height:38px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;color:white;flex-shrink:0}
+.rev-meta strong{display:block;font-size:.82rem;color:white}
+.rev-meta span{font-size:.68rem;color:rgba(255,255,255,.4)}
+.write-rev{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:4px;padding:2rem}
+.write-rev h4{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:white;margin-bottom:.5rem}
+.write-rev p.sub{font-size:.78rem;color:rgba(255,255,255,.45);margin-bottom:1.2rem}
+.star-pick{display:flex;gap:.4rem;margin-bottom:1.2rem}
+.star-pick span{font-size:1.8rem;cursor:pointer;opacity:.3;transition:opacity .2s;line-height:1}
+.star-pick span.lit{opacity:1}
+.wr-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.wr-field{display:flex;flex-direction:column;gap:.35rem}
+.wr-field label{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.wr-field input,.wr-field textarea{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);padding:.72rem .9rem;border-radius:3px;color:white;font-family:'Outfit',sans-serif;font-size:.88rem;outline:none;transition:border-color .3s}
+.wr-field input:focus,.wr-field textarea:focus{border-color:var(--gold)}
+.wr-field input::placeholder,.wr-field textarea::placeholder{color:rgba(255,255,255,.25)}
+.wr-field textarea{min-height:90px;resize:vertical}
+@media(max-width:600px){.wr-row{grid-template-columns:1fr}}
+
+/* ═══ ORDER MODAL ═══ */
+.modal-overlay{display:none;position:fixed;inset:0;z-index:800;background:rgba(58,36,16,.8);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:1rem}
+.modal-overlay.open{display:flex}
+.modal{background:var(--cream);border-radius:6px;width:100%;max-width:650px;max-height:92vh;overflow-y:auto;position:relative}
+.modal-head{padding:1.8rem 2rem 1.2rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--cream);z-index:1}
+.modal-head h2{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;color:var(--brown-d)}
+.modal-close{background:none;border:none;font-size:1.6rem;cursor:pointer;color:var(--text-l);line-height:1;transition:color .2s}
+.modal-close:hover{color:var(--brown-d)}
+.modal-body{padding:1.8rem 2rem 2rem}
+.step-ind{display:flex;gap:.5rem;margin-bottom:2rem}
+.step-dot{flex:1;height:3px;background:rgba(92,61,30,.12);border-radius:2px;transition:background .4s}
+.step-dot.done{background:var(--gold)}
+.m-step{display:none}
+.m-step.active{display:block}
+.mf-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.mf{display:flex;flex-direction:column;gap:.4rem}
+.mf label{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-l);font-weight:500}
+.mf input,.mf select,.mf textarea{background:white;border:1.5px solid var(--border);padding:.75rem .9rem;border-radius:3px;color:var(--text);font-family:'Outfit',sans-serif;font-size:.9rem;outline:none;transition:border-color .3s}
+.mf input:focus,.mf select:focus,.mf textarea:focus{border-color:var(--gold)}
+.mf textarea{min-height:90px;resize:vertical}
+.mf select option{background:white}
+.mf-full{grid-column:1/-1}
+.modal-nav{display:flex;justify-content:space-between;align-items:center;margin-top:1.8rem;gap:1rem}
+.qty-ctrl{display:flex;align-items:center;background:white;border:1.5px solid var(--border);border-radius:3px;overflow:hidden}
+.qty-btn{width:36px;height:38px;background:none;border:none;cursor:pointer;font-size:1.2rem;color:var(--gold);font-weight:700;transition:background .2s}
+.qty-btn:hover{background:rgba(196,146,42,.1)}
+.qty-num{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;color:var(--brown-d);min-width:2rem;text-align:center}
+.order-summary{background:var(--warm);border:1px solid var(--border);border-radius:4px;padding:1.3rem;margin-bottom:1.2rem}
+.os-row{display:flex;justify-content:space-between;font-size:.85rem;padding:.32rem 0;color:var(--text-l)}
+.os-row.total{border-top:1px solid var(--border);margin-top:.6rem;padding-top:.9rem;font-weight:600;color:var(--brown-d);font-size:.98rem}
+@media(max-width:500px){.mf-row{grid-template-columns:1fr}.modal-body{padding:1.2rem 1.1rem}}
+
+/* ═══ LOCATION ═══ */
+#location{padding:7rem 7%;background:var(--warm);text-align:center}
+.map-wrap{margin-top:3rem;border-radius:6px;overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow)}
+.map-wrap iframe{width:100%;height:380px;border:none;display:block}
+.loc-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2rem;text-align:left}
+.lc{background:white;border:1px solid var(--border);padding:1.4rem;border-radius:4px;transition:all .3s}
+.lc:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+.lc .ico{font-size:1.4rem;margin-bottom:.5rem}
+.lc h4{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem;font-weight:600}
+.lc p{font-size:.84rem;color:var(--text-l);line-height:1.65}
+.lc a{color:var(--gold);text-decoration:none}
+.lc a:hover{text-decoration:underline}
+@media(max-width:700px){.loc-cards{grid-template-columns:1fr}}
+
+/* ═══ WA FLOAT ═══ */
+.wa-btn{position:fixed;bottom:1.8rem;right:1.8rem;z-index:400;width:54px;height:54px;border-radius:50%;background:#25D366;color:white;display:flex;align-items:center;justify-content:center;font-size:1.5rem;text-decoration:none;box-shadow:0 4px 20px rgba(37,211,102,.45);transition:all .3s}
+.wa-btn:hover{transform:scale(1.1) translateY(-3px);box-shadow:0 8px 32px rgba(37,211,102,.55)}
+.wa-pulse{position:absolute;top:0;right:0;width:14px;height:14px;background:#FF4444;border-radius:50%;border:2px solid var(--cream);font-size:.55rem;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+
+/* ═══ FOOTER ═══ */
+footer{background:#1A0F07;padding:4.5rem 7% 2rem;color:rgba(255,255,255,.45)}
+.foot-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:2rem}
+.foot-brand p{font-size:.82rem;line-height:1.85;margin-top:.9rem;max-width:250px}
+.foot-col h5{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;font-weight:600}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:.55rem}
+.foot-col a,.foot-col button{color:rgba(255,255,255,.45);text-decoration:none;font-size:.82rem;transition:color .3s;background:none;border:none;cursor:pointer;font-family:'Outfit',sans-serif;text-align:left;padding:0}
+.foot-col a:hover,.foot-col button:hover{color:white}
+.foot-bot{display:flex;justify-content:space-between;align-items:center;font-size:.72rem;flex-wrap:wrap;gap:.8rem}
+.foot-bot a{color:var(--gold);text-decoration:none}
+.soc{display:flex;gap:.8rem}
+.soc a{width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.45);text-decoration:none;font-size:.82rem;transition:all .3s}
+.soc a:hover{border-color:var(--gold);color:var(--gold)}
+@media(max-width:900px){.foot-top{grid-template-columns:1fr 1fr;gap:2rem}}
+@media(max-width:500px){.foot-top{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-r"></div>
+<div class="toast" id="toast"></div>
+
+<!-- WA FLOAT -->
+<a href="https://wa.me/917028764661?text=Hi%20Brahma%20Bake!%20I%20want%20to%20place%20an%20order%20%F0%9F%8E%82" class="wa-btn" target="_blank" rel="noopener" title="Order on WhatsApp">
+  💬<div class="wa-pulse">!</div>
+</a>
+
+<!-- AUTH PANEL -->
+<div class="auth-panel" id="authPanel">
+  <div class="ap-head">
+    <h2 id="apTitle">My Account</h2>
+    <button class="ap-close" onclick="closeAuth()">✕</button>
+  </div>
+  <div class="ap-body">
+    <!-- Auth Forms -->
+    <div id="authForms">
+      <div class="ap-tabs">
+        <button class="ap-tab on" onclick="switchTab('login',this)">Login</button>
+        <button class="ap-tab" onclick="switchTab('signup',this)">Sign Up</button>
+      </div>
+      <!-- LOGIN -->
+      <div class="ap-form on" id="loginForm">
+        <div class="f-field">
+          <label>Email Address</label>
+          <input type="email" id="li-email" placeholder="you@email.com" autocomplete="email">
+          <div class="f-err" id="li-err"></div>
+        </div>
+        <div class="f-field">
+          <label>Password</label>
+          <input type="password" id="li-pwd" placeholder="Your password" autocomplete="current-password">
+        </div>
+        <button class="btn-full btn-gold-full" onclick="doLogin()" style="margin-top:.5rem">Login to Account</button>
+        <p class="ap-hint">Don't have an account? <button onclick="switchTab('signup',document.querySelectorAll('.ap-tab')[1])" style="background:none;border:none;color:var(--gold);cursor:pointer;font-size:.74rem;font-family:'Outfit',sans-serif;text-decoration:underline">Sign up free</button></p>
+        <div class="ap-divider">Demo Account</div>
+        <p class="ap-hint" style="font-size:.72rem">Email: <strong>demo@brahma.com</strong><br>Password: <strong>demo123</strong></p>
+      </div>
+      <!-- SIGNUP -->
+      <div class="ap-form" id="signupForm">
+        <div class="f-field">
+          <label>Full Name *</label>
+          <input type="text" id="su-name" placeholder="Priya Kulkarni" autocomplete="name">
+        </div>
+        <div class="f-field">
+          <label>Email Address *</label>
+          <input type="email" id="su-email" placeholder="you@email.com" autocomplete="email">
+          <div class="f-err" id="su-err"></div>
+        </div>
+        <div class="f-field">
+          <label>Phone Number *</label>
+          <input type="tel" id="su-phone" placeholder="+91 70287 64661" autocomplete="tel">
+        </div>
+        <div class="f-field">
+          <label>Password * <span style="font-size:.65rem;color:var(--text-l)">(min 6 characters)</span></label>
+          <input type="password" id="su-pwd" placeholder="Create a password" autocomplete="new-password">
+        </div>
+        <button class="btn-full btn-gold-full" onclick="doSignup()" style="margin-top:.5rem">Create My Account</button>
+        <p class="ap-hint">Already have an account? <button onclick="switchTab('login',document.querySelectorAll('.ap-tab')[0])" style="background:none;border:none;color:var(--gold);cursor:pointer;font-size:.74rem;font-family:'Outfit',sans-serif;text-decoration:underline">Login here</button></p>
+      </div>
+    </div>
+    <!-- MY ACCOUNT (shown when logged in) -->
+    <div class="my-account" id="myAccount">
+      <div class="acct-hero">
+        <div class="av" id="acctAv">?</div>
+        <h3 id="acctName">–</h3>
+        <p id="acctEmail">–</p>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+        <h4 style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;color:var(--brown-d)">My Orders</h4>
+        <span id="orderCount" style="font-size:.72rem;color:var(--text-l)"></span>
+      </div>
+      <div class="orders-list" id="myOrdersList"></div>
+      <button class="btn-full btn-gold-full" style="margin-top:1.5rem;background:rgba(92,61,30,.08);color:var(--brown);font-size:.75rem" onclick="doLogout()">Logout</button>
+    </div>
+  </div>
+</div>
+
+<!-- ORDER MODAL -->
+<div class="modal-overlay" id="orderModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>Place Your Order 🎂</h2>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="step-ind">
+        <div class="step-dot done" id="sd1"></div>
+        <div class="step-dot" id="sd2"></div>
+        <div class="step-dot" id="sd3"></div>
+      </div>
+      <!-- Step 1 -->
+      <div class="m-step active" id="mstep1">
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--brown-d);margin-bottom:1.2rem">What would you like?</h3>
+        <div class="mf-row">
+          <div class="mf mf-full">
+            <label>Select Item *</label>
+            <select id="m-item" onchange="updatePrice()">
+              <option value="" data-price="0">— Choose an item —</option>
+              <optgroup label="🎂 Cakes">
+                <option value="Coffee Butter Cake" data-price="320">Coffee Butter Cake – ₹320</option>
+                <option value="Chocolate Butter Cake" data-price="380">Chocolate Butter Cake – ₹380</option>
+                <option value="Custom Celebration Cake" data-price="550">Custom Celebration Cake – ₹550+</option>
+                <option value="Dry Fruit & Raisin Cake" data-price="420">Dry Fruit & Raisin Cake – ₹420</option>
+              </optgroup>
+              <optgroup label="🍞 Breads">
+                <option value="Artisan White Bread" data-price="80">Artisan White Bread – ₹80</option>
+                <option value="Whole Wheat Loaf" data-price="95">Whole Wheat Loaf – ₹95</option>
+                <option value="Butter Pav (6 pcs)" data-price="60">Butter Pav (6 pcs) – ₹60</option>
+              </optgroup>
+              <optgroup label="🍪 Cookies">
+                <option value="Butter Cookies 250g" data-price="160">Butter Cookies 250g – ₹160</option>
+                <option value="Choco Chip Cookies 250g" data-price="185">Choco Chip Cookies 250g – ₹185</option>
+              </optgroup>
+              <optgroup label="🥐 Pastries">
+                <option value="Cream Pastry" data-price="65">Cream Pastry – ₹65</option>
+                <option value="Puff Pastry" data-price="45">Puff Pastry – ₹45</option>
+              </optgroup>
+              <optgroup label="🎉 Events & Bulk">
+                <option value="Birthday Package" data-price="1200">Birthday Package – ₹1,200+</option>
+                <option value="Wedding Package" data-price="2500">Wedding Package – ₹2,500+</option>
+                <option value="Corporate Bulk Order" data-price="3500">Corporate Bulk Order – ₹3,500+</option>
+              </optgroup>
+            </select>
+          </div>
+        </div>
+        <div class="mf-row">
+          <div class="mf">
+            <label>Quantity</label>
+            <div class="qty-ctrl">
+              <button class="qty-btn" onclick="changeQty(-1)">−</button>
+              <span class="qty-num" id="qtyDisp">1</span>
+              <button class="qty-btn" onclick="changeQty(1)">+</button>
+            </div>
+          </div>
+          <div class="mf">
+            <label>Order Type</label>
+            <select id="m-type">
+              <option>Regular Order</option>
+              <option>Birthday Event</option>
+              <option>Wedding Event</option>
+              <option>Corporate / Bulk</option>
+              <option>Custom / Special</option>
+            </select>
+          </div>
+        </div>
+        <div class="mf mf-full" style="margin-bottom:0">
+          <label>Special Instructions</label>
+          <textarea id="m-notes" placeholder="E.g. Message on cake, nut-free, extra frosting, packaging preference…"></textarea>
+        </div>
+        <div class="modal-nav">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;color:var(--gold)" id="priceDisp">₹ –</div>
+          <button class="btn btn-gold" onclick="goStep(2)">Next: Your Details →</button>
+        </div>
+      </div>
+      <!-- Step 2 -->
+      <div class="m-step" id="mstep2">
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--brown-d);margin-bottom:1.2rem">Your Details</h3>
+        <div class="mf-row">
+          <div class="mf"><label>Full Name *</label><input type="text" id="m-name" placeholder="Priya Kulkarni"></div>
+          <div class="mf"><label>Phone Number *</label><input type="tel" id="m-phone" placeholder="+91 70287 64661"></div>
+        </div>
+        <div class="mf-row">
+          <div class="mf"><label>Email</label><input type="email" id="m-email" placeholder="you@email.com"></div>
+          <div class="mf"><label>Needed By Date</label><input type="date" id="m-date"></div>
+        </div>
+        <div class="mf mf-full" style="margin-bottom:0">
+          <label>Delivery Address (or write "Pickup")</label>
+          <input type="text" id="m-addr" placeholder="Your address OR 'Pickup from Rahul Tower'">
+        </div>
+        <div class="modal-nav">
+          <button class="btn btn-out" onclick="goStep(1)">← Back</button>
+          <button class="btn btn-gold" onclick="goStep(3)">Review Order →</button>
+        </div>
+      </div>
+      <!-- Step 3 -->
+      <div class="m-step" id="mstep3">
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--brown-d);margin-bottom:1.2rem">Confirm & Send</h3>
+        <div class="order-summary" id="orderSummary"></div>
+        <div class="mf" style="margin-bottom:1rem">
+          <label>Payment Preference</label>
+          <select id="m-pay">
+            <option>Cash on Pickup / Delivery</option>
+            <option>UPI (Google Pay / PhonePe)</option>
+            <option>Bank Transfer</option>
+          </select>
+        </div>
+        <div style="background:rgba(37,211,102,.07);border:1px solid rgba(37,211,102,.2);border-radius:4px;padding:1rem 1.1rem;font-size:.8rem;color:var(--text-l);line-height:1.7;margin-bottom:1.2rem">
+          💬 <strong style="color:var(--brown-d)">WhatsApp Confirmation:</strong> Your order will be sent directly to our bakery via WhatsApp. We'll confirm within 30 minutes during business hours.
+        </div>
+        <div class="modal-nav">
+          <button class="btn btn-out" onclick="goStep(2)">← Back</button>
+          <button class="btn btn-gold" onclick="submitOrder()" style="flex:1;justify-content:center">🚀 Send Order via WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     TOP BAR
+════════════════════════════════ -->
+<div class="top-bar">
+  <div class="top-bar-l">
+    <span>📞 <a href="tel:+917028764661" style="color:rgba(255,255,255,.55);text-decoration:none">+91 70287 64661</a></span>
+    <span>📍 Vishrambag, Sangli</span>
+  </div>
+  <div class="top-bar-r">
+    <span class="hi" id="tbGreet" style="display:none">👋 Hi, <span id="tbName"></span>!</span>
+    <button id="tbOrders" style="display:none" onclick="openMyOrders()">My Orders</button>
+    <span class="sep" id="tbSep1" style="display:none">|</span>
+    <button id="tbLogin" onclick="openAuth('login')">Login / Sign Up</button>
+    <button id="tbLogout" style="display:none" onclick="doLogout()">Logout</button>
+    <span class="sep">|</span>
+    <a href="admin.html" target="_blank">⚙ Admin</a>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     NAV
+════════════════════════════════ -->
+<nav id="nav">
+  <a href="#" class="logo">
+    <div class="logo-ic">🥐</div>
+    <div class="logo-tx">
+      <span>Brahma Bake Story</span>
+      <span>100% Pure Veg · Sangli</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#story">Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#events">Events</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#location">Find Us</a></li>
+    <li><a href="#" class="nav-cta" onclick="openOrderModal(event)">Order Now</a></li>
+  </ul>
+  <button class="hamburger" id="hbg" aria-label="Open menu"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mob-nav" id="mobNav">
+  <button class="mob-close" id="mobClose">✕</button>
+  <a href="#story" class="ml">Story</a>
+  <a href="#menu" class="ml">Menu</a>
+  <a href="#events" class="ml">Events</a>
+  <a href="#reviews" class="ml">Reviews</a>
+  <a href="#location" class="ml">Find Us</a>
+  <button onclick="openOrderModal(event)" class="ml">Order Now</button>
+</div>
+
+<!-- ════════════════════════════════
+     HERO
+════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-l">
+    <div class="hero-badge">✦ &nbsp;Sangli's Finest Pure Veg Bakery</div>
+    <h1 class="hero-h1">Every Bite<br><em>Tells A</em><br>Story</h1>
+    <p class="hero-p">Freshly baked happiness crafted with love, premium Amul butter, and the finest vegetarian ingredients — in the heart of Sangli.</p>
+    <div class="hero-actions">
+      <button class="btn btn-gold" onclick="openOrderModal(event)">🎂 Order Now</button>
+      <a href="#menu" class="btn btn-out">Explore Menu</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-n">100%</div><div class="stat-l">Pure Veg</div></div>
+      <div><div class="stat-n">Fresh</div><div class="stat-l">Baked Daily</div></div>
+      <div><div class="stat-n">Amul</div><div class="stat-l">Butter Used</div></div>
+    </div>
+  </div>
+  <div class="hero-r">
+    <div class="hero-r-bg">
+      <div class="h-ring h-ring-1"></div>
+      <div class="h-ring h-ring-2"></div>
+      <svg class="hero-cake" viewBox="0 0 380 400" fill="none">
+        <ellipse cx="190" cy="345" rx="148" ry="25" fill="rgba(0,0,0,.22)"/>
+        <rect x="48" y="280" width="268" height="68" rx="7" fill="#8B6240"/>
+        <rect x="48" y="280" width="268" height="18" rx="4" fill="#C4922A"/>
+        <rect x="58" y="330" width="248" height="28" rx="4" fill="#6B4C30"/>
+        <rect x="78" y="216" width="212" height="68" rx="7" fill="#A0714A"/>
+        <rect x="78" y="216" width="212" height="16" rx="4" fill="#E8B84B"/>
+        <rect x="88" y="260" width="192" height="28" rx="4" fill="#7A5535"/>
+        <rect x="112" y="155" width="156" height="65" rx="7" fill="#C4922A"/>
+        <rect x="112" y="155" width="156" height="15" rx="4" fill="#FDF6EC"/>
+        <rect x="122" y="200" width="136" height="24" rx="4" fill="#A0714A"/>
+        <path d="M125 155 Q132 140 140 155" fill="white" opacity=".9"/>
+        <path d="M152 155 Q160 136 168 155" fill="white" opacity=".9"/>
+        <path d="M176 155 Q184 141 192 155" fill="white" opacity=".9"/>
+        <path d="M202 155 Q210 137 218 155" fill="white" opacity=".9"/>
+        <path d="M228 155 Q236 140 244 155" fill="white" opacity=".9"/>
+        <rect x="165" y="112" width="7" height="46" rx="3" fill="#E8B84B"/>
+        <rect x="208" y="117" width="7" height="41" rx="3" fill="#D4856A"/>
+        <rect x="143" y="120" width="7" height="38" rx="3" fill="#7A8C6E"/>
+        <rect x="232" y="118" width="7" height="40" rx="3" fill="#C4922A"/>
+        <ellipse cx="168.5" cy="109" rx="4.5" ry="7" fill="#FFD700" opacity=".92"/>
+        <ellipse cx="211.5" cy="114" rx="4.5" ry="7" fill="#FFD700" opacity=".92"/>
+        <ellipse cx="146.5" cy="117" rx="4.5" ry="6.5" fill="#FFD700" opacity=".92"/>
+        <ellipse cx="235.5" cy="115" rx="4.5" ry="6.5" fill="#FFD700" opacity=".92"/>
+      </svg>
+      <div class="htag">
+        <span style="font-size:1.6rem">🌿</span>
+        <div>
+          <strong style="font-size:.82rem;color:var(--brown-d);display:block">100% Vegetarian</strong>
+          <span style="font-size:.68rem;color:var(--text-l)">No eggs · No animal fats</span>
+        </div>
+      </div>
+      <div class="htag2">📍 Vishrambag<br>Sangli</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee"><div class="marquee-i">
+  <span>Coffee Cake</span><span class="dot">✦</span><span>Chocolate Butter Cake</span><span class="dot">✦</span><span>Fresh Breads</span><span class="dot">✦</span><span>Artisan Cookies</span><span class="dot">✦</span><span>Birthday Cakes</span><span class="dot">✦</span><span>Wedding Cakes</span><span class="dot">✦</span><span>Corporate Orders</span><span class="dot">✦</span><span>100% Pure Veg</span><span class="dot">✦</span><span>Amul Butter</span><span class="dot">✦</span><span>+91 70287 64661</span><span class="dot">✦</span>
+  <span>Coffee Cake</span><span class="dot">✦</span><span>Chocolate Butter Cake</span><span class="dot">✦</span><span>Fresh Breads</span><span class="dot">✦</span><span>Artisan Cookies</span><span class="dot">✦</span><span>Birthday Cakes</span><span class="dot">✦</span><span>Wedding Cakes</span><span class="dot">✦</span><span>Corporate Orders</span><span class="dot">✦</span><span>100% Pure Veg</span><span class="dot">✦</span><span>Amul Butter</span><span class="dot">✦</span><span>+91 70287 64661</span><span class="dot">✦</span>
+</div></div>
+
+<!-- STORY -->
+<section id="story">
+  <div class="story-vis reveal">
+    <div class="story-main">🎂</div>
+    <div class="story-acc"><div class="ico">🧈</div><strong>Amul Butter</strong><p>Every bake uses<br>the finest ingredients</p></div>
+  </div>
+  <div>
+    <div class="s-label reveal">Our Story</div>
+    <h2 class="s-title reveal">Baked with <em>Love</em><br>in Sangli</h2>
+    <p class="s-body reveal d1">Brahma Bake Story was born from one belief: everyone deserves freshly baked happiness. From our kitchen in Vishrambag to your table — every bite is crafted with passion, purity, and Sangli's vibrant spirit.</p>
+    <p class="s-body reveal d2" style="margin-top:.8rem">We use real Amul butter, premium flour, and locally sourced Sangli raisins — because great baking starts with great ingredients. 100% vegetarian, always fresh, never compromised.</p>
+    <div class="story-feats reveal d3">
+      <div class="sf"><div class="ico">🌿</div><h4>100% Pure Veg</h4><p>No eggs, no animal fats. Certified vegetarian every single day.</p></div>
+      <div class="sf"><div class="ico">🧈</div><h4>Amul Butter</h4><p>Premium quality butter for rich, authentic taste.</p></div>
+      <div class="sf"><div class="ico">🔥</div><h4>Fresh Daily</h4><p>Baked every morning. Zero preservatives, zero shortcuts.</p></div>
+      <div class="sf"><div class="ico">💛</div><h4>Made with Love</h4><p>Crafted with passion and Sangli's warm community spirit.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="menu-head">
+    <div>
+      <div class="s-label reveal">Our Menu</div>
+      <h2 class="s-title reveal">Freshly Baked <em>Every Day</em></h2>
+      <div class="tabs reveal">
+        <button class="tab on" data-cat="all">All</button>
+        <button class="tab" data-cat="cakes">Cakes</button>
+        <button class="tab" data-cat="breads">Breads</button>
+        <button class="tab" data-cat="cookies">Cookies</button>
+        <button class="tab" data-cat="pastries">Pastries</button>
+      </div>
+    </div>
+    <p class="reveal" style="font-size:.8rem;color:var(--text-l);max-width:200px;line-height:1.7">All freshly prepared. Custom & bulk orders welcome.</p>
+  </div>
+  <div class="menu-grid" id="menuGrid">
+    <div class="mc on" data-cat="cakes"><div class="mc-img" style="background:linear-gradient(135deg,#C4922A,#E8B84B)">☕<div class="mc-badge">Bestseller</div><div class="veg-dot"></div></div><div class="mc-body"><h3>Coffee Butter Cake</h3><p>Aromatic coffee with rich Amul butter. Perfect for gifting or indulging yourself.</p><div class="mc-foot"><span class="price">₹ 320</span><button class="obtn" onclick="quickOrder('Coffee Butter Cake',320)">Order Now</button></div></div></div>
+    <div class="mc on" data-cat="cakes"><div class="mc-img" style="background:linear-gradient(135deg,#3A2410,#8B6240)">🍫<div class="mc-badge">Must Try</div><div class="veg-dot"></div></div><div class="mc-body"><h3>Chocolate Butter Cake</h3><p>Deep, decadent chocolate layered with Amul butter frosting. Pure indulgence.</p><div class="mc-foot"><span class="price">₹ 380</span><button class="obtn" onclick="quickOrder('Chocolate Butter Cake',380)">Order Now</button></div></div></div>
+    <div class="mc on" data-cat="cakes"><div class="mc-img" style="background:linear-gradient(135deg,#D4856A,#C4922A)">🎂<div class="veg-dot"></div></div><div class="mc-body"><h3>Custom Celebration Cake</h3><p>Personalized cakes for birthdays, anniversaries, and every special moment.</p><div class="mc-foot"><span class="price">₹ 550+</span><button class="obtn" onclick="quickOrder('Custom Celebration Cake',550)">Order Now</button></div></div></div>
+    <div class="mc on" data-cat="cakes"><div class="mc-img" style="background:linear-gradient(135deg,#7A8C6E,#5C3D1E)">🌿<div class="mc-badge">Local Special</div><div class="veg-dot"></div></div><div class="mc-body"><h3>Dry Fruit & Raisin Cake</h3><p>Loaded with premium Sangli raisins and dry fruits. A wholesome regional treat.</p><div class="mc-foot"><span class="price">₹ 420</span><button class="obtn" onclick="quickOrder('Dry Fruit & Raisin Cake',420)">Order Now</button></div></div></div>
+    <div class="mc on" data-cat="breads"><div class="mc-img" style="background:linear-gradient(135deg,#E8B84B,#C4922A)">🍞<div class="mc-badge">Daily Fresh</div><div class="veg-dot"></div></div><div class="mc-body"><h3>Artisan White Bread</h3><p>Fluffy, fresh white bread baked every morning. Perfect with butter or jam.</p><div class="mc-foot"><span class="price">₹ 80</span><button class="obtn" onclick="quickOrder('Artisan White Bread',80)">Order Now</button></div></div></div>
+    <div class="mc on" data-cat="breads"><div class="mc-img" style="background:linear-gradient(135deg,#8B6240,#5C3D1E)">🥖<div class="veg-dot"></div></div><div class="mc-body"><h3>Whole Wheat Loaf</h3><p>Nutty, hearty whole wheat. High in fiber, full of natural goodness.</p><div class="mc-foot"><span class="price">₹ 95</span><button class="obtn" onclick="quickOrder('Whole Wheat Loaf',95)">Order Now</button></div></div></div>
+    <div class="mc on" data-cat="breads"><div class="mc-img" style="background:linear-gradient(135deg,#C4922A,#8B6240)">🥐<div class="mc-badge">Popular</div><div class="veg-dot"></div></div><div class="mc-body"><h3>Butter Pav (6 pcs)</h3><p>Soft, pillowy pav with Amul butter. The quintessential Sangli breakfast companion.</p><div class="mc-foot"><span class="price">₹ 60</span><button class="obtn" onclick="quickOrder('Butter Pav (6 pcs)',60)">Order Now</button></div></div></div>
+    <div class="mc on" data-cat="cookies"><div class="mc-img" style="background:linear-gradient(135deg,#E8B84B,#D4856A)">🍪<div class="mc-badge">Bestseller</div><div class="veg-dot"></div></div><div class="mc-body"><h3>Butter Cookies (250g)</h3><p>Crispy, melt-in-mouth butter cookies. Classic and irresistible.</p><div class="mc-foot"><span class="price">₹ 160</span><button class="obtn" onclick="quickOrder('Butter Cookies 250g',160)">Order Now</button></div></div></div>
+    <div class="mc on" data-cat="cookies"><div class="mc-img" style="background:linear-gradient(135deg,#3A2410,#C4922A)">🍫<div class="veg-dot"></div></div><div class="mc-body"><h3>Choco Chip Cookies (250g)</h3><p>Loaded with real chocolate chips baked to golden perfection.</p><div class="mc-foot"><span class="price">₹ 185</span><button class="obtn" onclick="quickOrder('Choco Chip Cookies 250g',185)">Order Now</button></div></div></div>
+    <div class="mc on" data-cat="pastries"><div class="mc-img" style="background:linear-gradient(135deg,#D4856A,#E8B84B)">🧁<div class="mc-badge">Fresh Daily</div><div class="veg-dot"></div></div><div class="mc-body"><h3>Cream Pastry</h3><p>Light, fluffy pastry with fresh cream and seasonal fruit topping.</p><div class="mc-foot"><span class="price">₹ 65</span><button class="obtn" onclick="quickOrder('Cream Pastry',65)">Order Now</button></div></div></div>
+    <div class="mc on" data-cat="pastries"><div class="mc-img" style="background:linear-gradient(135deg,#8B6240,#C4922A)">🥐<div class="veg-dot"></div></div><div class="mc-body"><h3>Puff Pastry</h3><p>Flaky, buttery puff pastry with savory filling. Perfect anytime snack.</p><div class="mc-foot"><span class="price">₹ 45</span><button class="obtn" onclick="quickOrder('Puff Pastry',45)">Order Now</button></div></div></div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section id="events">
+  <div style="text-align:center">
+    <div class="s-label reveal" style="justify-content:center"><span style="width:22px;height:1px;background:var(--gold);display:block"></span>Event & Bulk Orders</div>
+    <h2 class="s-title reveal">We Bake for Every <em>Occasion</em></h2>
+    <p class="s-body reveal" style="margin:0 auto;text-align:center">From intimate birthdays to grand weddings and corporate events — we scale with your celebration.</p>
+  </div>
+  <div class="events-grid">
+    <div class="ev-card reveal" onclick="quickOrder('Birthday Package',1200)">
+      <div class="ev-ico">🎂</div>
+      <h3>Birthday Packages</h3>
+      <p>Custom cakes with personalized messages, matching pastries and treat boxes. We make every birthday unforgettable.</p>
+      <span class="ev-tag">Starting ₹1,200</span>
+    </div>
+    <div class="ev-card reveal d1" onclick="quickOrder('Wedding Package',2500)">
+      <div class="ev-ico">💍</div>
+      <h3>Wedding Events</h3>
+      <p>Multi-tier wedding cakes, dessert tables, miniature cakes for mehendi and sangeet. Elegant, beautiful, delicious.</p>
+      <span class="ev-tag">Starting ₹2,500</span>
+    </div>
+    <div class="ev-card reveal d2" onclick="quickOrder('Corporate Bulk Order',3500)">
+      <div class="ev-ico">🏢</div>
+      <h3>Corporate & Bulk</h3>
+      <p>Office events, hotel supply, restaurant partnerships. Consistent quality and reliable delivery across Sangli-Miraj.</p>
+      <span class="ev-tag">Starting ₹3,500</span>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:2.5rem" class="reveal">
+    <button class="btn btn-gold" onclick="openOrderModal(event)">Book Your Event →</button>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div>
+    <div class="s-label reveal">Why Choose Us</div>
+    <h2 class="s-title reveal">What Makes Brahma Bake <em>Special</em></h2>
+    <p class="s-body reveal d1">In a city full of bakeries, we stand apart through our commitment to purity, freshness, and community. Every product carries our promise.</p>
+    <div style="margin-top:2rem" class="reveal d2">
+      <button class="btn btn-gold" onclick="openOrderModal(event)">Start Your Order</button>
+    </div>
+  </div>
+  <div class="why-grid reveal d1">
+    <div class="wc"><div class="wico">🌿</div><h3>100% Pure Vegetarian</h3><p>Certified pure veg — no eggs, no animal fats. Every single day.</p></div>
+    <div class="wc"><div class="wico">🔥</div><h3>Baked Fresh Daily</h3><p>Every morning, fresh. No day-old stock, no shortcuts, no compromise.</p></div>
+    <div class="wc"><div class="wico">🧈</div><h3>Premium Ingredients</h3><p>Amul butter, quality flour, local Sangli raisins — the real deal.</p></div>
+    <div class="wc"><div class="wico">🎁</div><h3>Custom Orders</h3><p>Personalized cakes designed and baked exactly how you want them.</p></div>
+    <div class="wc"><div class="wico">🚀</div><h3>Bulk Orders Welcome</h3><p>Serving restaurants, hotels, and events across Sangli-Miraj.</p></div>
+    <div class="wc"><div class="wico">💬</div><h3>WhatsApp Confirmed</h3><p>Every order confirmed via WhatsApp within 30 minutes. Always reachable.</p></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="rev-head">
+    <div>
+      <div class="s-label">Customer Love</div>
+      <h2 class="s-title reveal">What Sangli <em>Says</em></h2>
+    </div>
+    <div class="rev-avg reveal">
+      <div class="big">4.9</div>
+      <div class="stars-disp">★★★★★</div>
+      <p id="revCount">Customer Rating</p>
+    </div>
+  </div>
+  <div class="rev-grid" id="revGrid"></div>
+  <!-- Write Review -->
+  <div class="write-rev reveal">
+    <h4>Share Your Experience 💛</h4>
+    <p class="sub">Your review helps other customers and helps us improve.</p>
+    <div class="star-pick" id="starPick">
+      <span onclick="setStar(1)" data-s="1">★</span>
+      <span onclick="setStar(2)" data-s="2">★</span>
+      <span onclick="setStar(3)" data-s="3">★</span>
+      <span onclick="setStar(4)" data-s="4">★</span>
+      <span onclick="setStar(5)" data-s="5">★</span>
+    </div>
+    <div class="wr-row">
+      <div class="wr-field"><label>Your Name *</label><input type="text" id="wr-name" placeholder="Priya Patil"></div>
+      <div class="wr-field"><label>Area / City</label><input type="text" id="wr-loc" placeholder="Vishrambag, Sangli"></div>
+    </div>
+    <div class="wr-field" style="margin-bottom:1.3rem">
+      <label>Your Review *</label>
+      <textarea id="wr-text" placeholder="Tell us about your experience with Brahma Bake Story…"></textarea>
+    </div>
+    <button class="btn btn-gold" style="background:var(--gold-l);border-color:var(--gold-l)" onclick="submitReview()">Submit Review →</button>
+  </div>
+</section>
+
+<!-- LOCATION / MAP -->
+<section id="location">
+  <div class="s-label reveal" style="justify-content:center"><span style="width:22px;height:1px;background:var(--gold);display:block"></span>Find Us</div>
+  <h2 class="s-title reveal">Visit Us in <em>Sangli</em></h2>
+  <p class="s-body reveal" style="margin:0 auto;text-align:center">We're located in Vishrambag on the main Sangli–Miraj Road, easily accessible from anywhere in Sangli.</p>
+  <div class="map-wrap reveal">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3819.052!2d74.5815!3d16.8524!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc123456789abcd%3A0xabcdef!2sVishrambag%2C+Sangli%2C+Maharashtra!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+      allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      title="Brahma Bake Story – Vishrambag, Sangli">
+    </iframe>
+  </div>
+  <div class="loc-cards reveal">
+    <div class="lc">
+      <div class="ico">📍</div>
+      <h4>Address</h4>
+      <p>Rahul Tower, Sangli–Miraj Road,<br>Near Chate Coaching Classes,<br>Vishrambag, Sangli – 416 415<br>Maharashtra, India</p>
+    </div>
+    <div class="lc">
+      <div class="ico">🕐</div>
+      <h4>Working Hours</h4>
+      <p>Monday – Saturday<br>8:00 AM – 9:00 PM<br><br>Sunday<br>9:00 AM – 6:00 PM</p>
+    </div>
+    <div class="lc">
+      <div class="ico">📞</div>
+      <h4>Contact Us</h4>
+      <p>
+        <a href="tel:+917028764661">+91 70287 64661</a><br>
+        <a href="https://wa.me/917028764661" target="_blank">WhatsApp Order</a><br>
+        <a href="mailto:brahmabakedstory@gmail.com">brahmabakedstory@gmail.com</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-top">
+    <div class="foot-brand">
+      <a href="#" class="logo">
+        <div class="logo-ic">🥐</div>
+        <div class="logo-tx">
+          <span style="color:white">Brahma Bake Story</span>
+          <span>100% Pure Veg · Sangli</span>
+        </div>
+      </a>
+      <p>Freshly baked happiness from Vishrambag, Sangli. 100% pure vegetarian artisan bakery crafted with love and real Amul butter.</p>
+      <div class="soc" style="margin-top:1.3rem">
+        <a href="https://instagram.com" target="_blank" title="Instagram">📷</a>
+        <a href="https://facebook.com" target="_blank" title="Facebook">📘</a>
+        <a href="https://wa.me/917028764661" target="_blank" title="WhatsApp">💬</a>
+      </div>
+    </div>
+    <div class="foot-col">
+      <h5>Navigate</h5>
+      <ul>
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#location">Find Us</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h5>Products</h5>
+      <ul>
+        <li><a href="#menu">Cakes</a></li>
+        <li><a href="#menu">Breads</a></li>
+        <li><a href="#menu">Cookies</a></li>
+        <li><a href="#menu">Pastries</a></li>
+        <li><a href="#events">Custom Orders</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h5>Account</h5>
+      <ul>
+        <li><button onclick="openAuth('login')">Login</button></li>
+        <li><button onclick="openAuth('signup')">Sign Up</button></li>
+        <li><button onclick="openMyOrders()">My Orders</button></li>
+        <li><a href="admin.html" target="_blank">Admin Panel</a></li>
+        <li><a href="tel:+917028764661">+91 70287 64661</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bot">
+    <span>© 2025 Brahma Bake Story. Made with 💛 in Sangli, Maharashtra. All rights reserved.</span>
+    <span>100% Pure Veg · <a href="#menu">Menu</a> · <a href="#" onclick="openOrderModal(event)">Order Now</a></span>
+  </div>
+</footer>
+
+<!-- ═══════════════════ SCRIPT ═══════════════════ -->
+<script>
+'use strict';
+
+/* ── CONSTANTS ── */
+const OWNER_PHONE = '917028764661'; // +91 70287 64661
+
+/* ── LOCAL DB ── */
+const DB = {
+  get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+  set: (k, v) => localStorage.setItem(k, JSON.stringify(v)),
+  push: (k, v) => { const a = DB.get(k) || []; a.push(v); DB.set(k, a); return a; }
+};
+
+/* Seed data */
+if (!DB.get('bb_reviews')) {
+  DB.set('bb_reviews', [
+    { name:'Priya Kulkarni', loc:'Vishrambag, Sangli', rating:5, text:'The coffee cake is absolutely divine. Rich, buttery, and perfectly balanced. My family orders every weekend!', date:'15 Nov 2025' },
+    { name:'Rahul Patil', loc:'Miraj', rating:5, text:'Best pure veg bakery in Sangli, hands down! The chocolate cake is out of this world. Love that it is completely vegetarian.', date:'2 Dec 2025' },
+    { name:'Sunita Desai', loc:'Sangli City', rating:5, text:'Ordered a custom birthday cake and was blown away by the quality and presentation. Fresh, beautiful, and delicious!', date:'20 Dec 2025' },
+    { name:'Anand Sharma', loc:'Kupwad', rating:5, text:'Ordered bulk pav and cookies for an office event. Delivered on time, great packaging, everyone loved them. Highly recommend!', date:'5 Jan 2026' },
+  ]);
+}
+if (!DB.get('bb_orders')) DB.set('bb_orders', []);
+if (!DB.get('bb_users')) {
+  DB.set('bb_users', [
+    { id:'u_demo', name:'Demo Customer', email:'demo@brahma.com', phone:'+91 70287 64661', pwd:'demo123', createdAt: new Date().toISOString() }
+  ]);
+}
+
+/* ── CURSOR ── */
+const cur = document.getElementById('cur'), ring = document.getElementById('cur-r');
+let mx=0, my=0, rx=0, ry=0;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; cur.style.left=mx+'px'; cur.style.top=my+'px'; });
+(function animR() { rx+=(mx-rx)*.13; ry+=(my-ry)*.13; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(animR); })();
+document.querySelectorAll('a,button,.mc,.ev-card,.wc,.rev-card').forEach(el => {
+  el.addEventListener('mouseenter', () => ring.classList.add('h'));
+  el.addEventListener('mouseleave', () => ring.classList.remove('h'));
+});
+
+/* ── NAV ── */
+const nav = document.getElementById('nav');
+let lastScroll = 0;
+window.addEventListener('scroll', () => {
+  const s = window.scrollY;
+  nav.classList.toggle('scrolled', s > 80);
+  lastScroll = s;
+});
+document.getElementById('hbg').onclick = () => document.getElementById('mobNav').classList.add('open');
+document.getElementById('mobClose').onclick = () => document.getElementById('mobNav').classList.remove('open');
+document.querySelectorAll('.ml').forEach(l => l.addEventListener('click', () => document.getElementById('mobNav').classList.remove('open')));
+
+/* ── REVEAL ── */
+const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); }), { threshold: .1 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+/* ── MENU TABS ── */
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach(x => x.classList.remove('on'));
+  t.classList.add('on');
+  const cat = t.dataset.cat;
+  document.querySelectorAll('.mc').forEach(c => c.classList.toggle('on', cat==='all' || c.dataset.cat===cat));
+}));
+
+/* ── TOAST ── */
+function toast(msg, dur=3800) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), dur);
+}
+
+/* ═══════════════════════════════
+   AUTH SYSTEM
+═══════════════════════════════ */
+let currentUser = null;
+
+function openAuth(tab='login') {
+  document.getElementById('authForms').style.display = 'block';
+  document.getElementById('myAccount').classList.remove('on');
+  document.getElementById('apTitle').textContent = 'My Account';
+  const panel = document.getElementById('authPanel');
+  panel.classList.add('open');
+  if (currentUser) {
+    showMyAccountView();
+    return;
+  }
+  if (tab === 'signup') {
+    switchTab('signup', document.querySelectorAll('.ap-tab')[1]);
+  } else {
+    switchTab('login', document.querySelectorAll('.ap-tab')[0]);
+  }
+}
+function openMyOrders() {
+  if (!currentUser) { openAuth('login'); return; }
+  document.getElementById('authPanel').classList.add('open');
+  showMyAccountView();
+}
+function closeAuth() { document.getElementById('authPanel').classList.remove('open'); }
+
+function switchTab(tab, el) {
+  document.querySelectorAll('.ap-tab').forEach(t => t.classList.remove('on'));
+  el.classList.add('on');
+  document.getElementById('loginForm').classList.toggle('on', tab==='login');
+  document.getElementById('signupForm').classList.toggle('on', tab==='signup');
+  clearErrors();
+}
+
+function clearErrors() {
+  document.querySelectorAll('.f-err').forEach(e => { e.style.display='none'; e.textContent=''; });
+}
+
+function showError(id, msg) {
+  const el = document.getElementById(id);
+  if (el) { el.textContent=msg; el.style.display='block'; }
+}
+
+/* LOGIN */
+function doLogin() {
+  clearErrors();
+  const email = document.getElementById('li-email').value.trim().toLowerCase();
+  const pwd = document.getElementById('li-pwd').value;
+  if (!email || !pwd) { showError('li-err', 'Please fill in all fields.'); return; }
+  const users = DB.get('bb_users') || [];
+  const user = users.find(u => u.email === email && u.pwd === pwd);
+  if (!user) { showError('li-err', 'Incorrect email or password. Please try again.'); return; }
+  currentUser = user;
+  updateTopBar();
+  showMyAccountView();
+  toast(`Welcome back, ${user.name}! 💛`);
+}
+
+/* SIGNUP */
+function doSignup() {
+  clearErrors();
+  const name = document.getElementById('su-name').value.trim();
+  const email = document.getElementById('su-email').value.trim().toLowerCase();
+  const phone = document.getElementById('su-phone').value.trim();
+  const pwd = document.getElementById('su-pwd').value;
+  if (!name) { showError('su-err', 'Please enter your name.'); return; }
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showError('su-err', 'Please enter a valid email address.'); return; }
+  if (!phone) { showError('su-err', 'Please enter your phone number.'); return; }
+  if (!pwd || pwd.length < 6) { showError('su-err', 'Password must be at least 6 characters.'); return; }
+  const users = DB.get('bb_users') || [];
+  if (users.find(u => u.email === email)) { showError('su-err', 'An account with this email already exists. Please login.'); return; }
+  const newUser = { id: 'u_' + Date.now(), name, email, phone, pwd, createdAt: new Date().toISOString() };
+  users.push(newUser);
+  DB.set('bb_users', users);
+  currentUser = newUser;
+  updateTopBar();
+  showMyAccountView();
+  toast(`Welcome to Brahma Bake, ${name}! 🎉 Your account is ready.`);
+}
+
+function doLogout() {
+  currentUser = null;
+  updateTopBar();
+  closeAuth();
+  toast('Logged out successfully. See you soon!');
+}
+
+function updateTopBar() {
+  const lg = !!currentUser;
+  document.getElementById('tbGreet').style.display = lg ? 'inline' : 'none';
+  if (lg) document.getElementById('tbName').textContent = currentUser.name.split(' ')[0];
+  document.getElementById('tbOrders').style.display = lg ? 'inline' : 'none';
+  document.getElementById('tbSep1').style.display = lg ? 'inline' : 'none';
+  document.getElementById('tbLogin').style.display = lg ? 'none' : 'inline';
+  document.getElementById('tbLogout').style.display = lg ? 'inline' : 'none';
+}
+
+function showMyAccountView() {
+  document.getElementById('authForms').style.display = 'none';
+  const ma = document.getElementById('myAccount');
+  ma.classList.add('on');
+  document.getElementById('apTitle').textContent = 'My Account';
+  // Fill profile
+  document.getElementById('acctAv').textContent = currentUser.name[0].toUpperCase();
+  document.getElementById('acctName').textContent = currentUser.name;
+  document.getElementById('acctEmail').textContent = currentUser.email;
+  // Load orders
+  const allOrders = DB.get('bb_orders') || [];
+  const myOrders = allOrders.filter(o =>
+    o.email === currentUser.email || o.phone === currentUser.phone
+  ).slice().reverse();
+  document.getElementById('orderCount').textContent = `${myOrders.length} order${myOrders.length !== 1 ? 's' : ''}`;
+  const list = document.getElementById('myOrdersList');
+  if (myOrders.length === 0) {
+    list.innerHTML = `<div class="empty-orders">🎂 No orders yet!<br><br><button class="btn btn-gold" onclick="closeAuth();openOrderModal(event)" style="font-size:.75rem;padding:.6rem 1.2rem">Place Your First Order</button></div>`;
+  } else {
+    list.innerHTML = myOrders.map(o => `
+      <div class="order-item">
+        <div class="oi-top">
+          <span class="oi-id">#${o.id}</span>
+          <span class="oi-status st-${o.status}">${o.status}</span>
+        </div>
+        <div class="oi-item">${o.item}</div>
+        <div class="oi-meta">Qty: ${o.qty} · ₹${o.price.toLocaleString('en-IN')} · ${new Date(o.createdAt).toLocaleDateString('en-IN', {day:'numeric',month:'short',year:'numeric'})}</div>
+        ${o.date ? `<div class="oi-meta">📅 Needed by: ${o.date}</div>` : ''}
+        ${o.addr ? `<div class="oi-meta">📍 ${o.addr}</div>` : ''}
+      </div>`).join('');
+  }
+}
+
+/* ═══════════════════════════════
+   ORDER MODAL
+═══════════════════════════════ */
+let qty = 1, itemPrice = 0;
+
+function openOrderModal(e) {
+  if (e) e.preventDefault();
+  document.getElementById('orderModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  if (currentUser) {
+    document.getElementById('m-name').value = currentUser.name;
+    document.getElementById('m-phone').value = currentUser.phone;
+    document.getElementById('m-email').value = currentUser.email;
+  }
+}
+function closeModal() {
+  document.getElementById('orderModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('orderModal').addEventListener('click', e => { if (e.target === e.currentTarget) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+function changeQty(d) { qty = Math.max(1, qty + d); document.getElementById('qtyDisp').textContent = qty; updatePrice(); }
+
+function updatePrice() {
+  const sel = document.getElementById('m-item');
+  const opt = sel.selectedOptions[0];
+  itemPrice = opt ? parseInt(opt.dataset.price) || 0 : 0;
+  const total = itemPrice * qty;
+  document.getElementById('priceDisp').textContent = total ? `₹ ${total.toLocaleString('en-IN')}` : '₹ –';
+}
+
+function quickOrder(item, price) {
+  openOrderModal(null);
+  const sel = document.getElementById('m-item');
+  for (let i = 0; i < sel.options.length; i++) {
+    if (sel.options[i].value === item) { sel.selectedIndex = i; break; }
+  }
+  itemPrice = price;
+  updatePrice();
+}
+
+function goStep(n) {
+  if (n === 2) {
+    if (!document.getElementById('m-item').value) { toast('⚠️ Please select an item first'); return; }
+  }
+  if (n === 3) {
+    const nm = document.getElementById('m-name').value.trim();
+    const ph = document.getElementById('m-phone').value.trim();
+    if (!nm || !ph) { toast('⚠️ Please enter your name and phone number'); return; }
+    buildSummary();
+  }
+  document.querySelectorAll('.m-step').forEach((s, i) => s.classList.toggle('active', i === n-1));
+  [1,2,3].forEach(i => document.getElementById('sd'+i).classList.toggle('done', i <= n));
+}
+
+function buildSummary() {
+  const item = document.getElementById('m-item').value;
+  const type = document.getElementById('m-type').value;
+  const total = itemPrice * qty;
+  const date = document.getElementById('m-date').value;
+  const addr = document.getElementById('m-addr').value || 'Pickup';
+  const nm = document.getElementById('m-name').value.trim();
+  const ph = document.getElementById('m-phone').value.trim();
+  document.getElementById('orderSummary').innerHTML = `
+    <div class="os-row"><span>Item</span><span>${item}</span></div>
+    <div class="os-row"><span>Type</span><span>${type}</span></div>
+    <div class="os-row"><span>Quantity</span><span>${qty}</span></div>
+    <div class="os-row"><span>Customer</span><span>${nm}</span></div>
+    <div class="os-row"><span>Phone</span><span>${ph}</span></div>
+    ${date ? `<div class="os-row"><span>Needed By</span><span>${date}</span></div>` : ''}
+    <div class="os-row"><span>Delivery</span><span>${addr.substring(0,35)}</span></div>
+    <div class="os-row total"><span>Estimated Total</span><span>₹ ${total.toLocaleString('en-IN')}${itemPrice >= 550 ? '+' : ''}</span></div>`;
+}
+
+function submitOrder() {
+  const item = document.getElementById('m-item').value;
+  const type = document.getElementById('m-type').value;
+  const nm = document.getElementById('m-name').value.trim();
+  const ph = document.getElementById('m-phone').value.trim();
+  const email = document.getElementById('m-email').value.trim();
+  const date = document.getElementById('m-date').value;
+  const addr = document.getElementById('m-addr').value.trim() || 'Pickup';
+  const notes = document.getElementById('m-notes').value.trim();
+  const pay = document.getElementById('m-pay').value;
+  const total = itemPrice * qty;
+  const orderId = 'BB-' + Date.now().toString(36).toUpperCase();
+
+  /* Save order to DB */
+  const order = { id:orderId, item, type, qty, price:total, name:nm, phone:ph, email, date, addr, notes, pay, status:'pending', createdAt:new Date().toISOString() };
+  DB.push('bb_orders', order);
+
+  /* WhatsApp message to OWNER */
+  const msg = encodeURIComponent(
+`🎂 *NEW ORDER – Brahma Bake Story*
+━━━━━━━━━━━━━━━━━━━━
+📋 Order ID: *${orderId}*
+📦 Item: ${item}
+🏷 Type: ${type}
+🔢 Quantity: ${qty}
+💰 Total: ₹${total.toLocaleString('en-IN')}${itemPrice >= 550 ? '+' : ''}
+
+👤 Customer: ${nm}
+📞 Phone: ${ph}
+${email ? `📧 Email: ${email}` : ''}
+${date ? `📅 Needed By: ${date}` : ''}
+📍 Delivery: ${addr}
+💳 Payment: ${pay}
+${notes ? `📝 Notes: ${notes}` : ''}
+━━━━━━━━━━━━━━━━━━━━
+Please confirm this order! 🙏`);
+
+  window.open(`https://wa.me/${OWNER_PHONE}?text=${msg}`, '_blank');
+  closeModal();
+  toast(`✅ Order #${orderId} sent via WhatsApp! We'll confirm shortly.`, 5000);
+
+  /* Reset form for next order */
+  qty = 1; itemPrice = 0;
+  document.getElementById('qtyDisp').textContent = '1';
+  document.getElementById('m-item').selectedIndex = 0;
+  document.getElementById('m-notes').value = '';
+  document.getElementById('m-addr').value = '';
+  document.querySelectorAll('.m-step').forEach((s,i) => s.classList.toggle('active', i===0));
+  [1,2,3].forEach(i => document.getElementById('sd'+i).classList.toggle('done', i===1));
+}
+
+/* Min date */
+const di = document.getElementById('m-date');
+if (di) di.min = new Date().toISOString().split('T')[0];
+
+/* ═══════════════════════════════
+   REVIEWS
+═══════════════════════════════ */
+let selectedStar = 5;
+function setStar(n) {
+  selectedStar = n;
+  document.querySelectorAll('#starPick span').forEach((s,i) => s.classList.toggle('lit', i < n));
+}
+setStar(5);
+
+function renderReviews() {
+  const reviews = DB.get('bb_reviews') || [];
+  const grid = document.getElementById('revGrid');
+  document.getElementById('revCount').textContent = `${reviews.length} reviews`;
+  grid.innerHTML = reviews.slice().reverse().map(r => `
+    <div class="rev-card">
+      <div class="rev-stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</div>
+      <div class="rev-txt">"${r.text}"</div>
+      <div class="rev-info">
+        <div class="rev-av">${r.name[0].toUpperCase()}</div>
+        <div class="rev-meta">
+          <strong>${r.name}</strong>
+          <span>${r.loc} · ${r.date}</span>
+        </div>
+      </div>
+    </div>`).join('');
+}
+renderReviews();
+
+function submitReview() {
+  const name = document.getElementById('wr-name').value.trim();
+  const loc = document.getElementById('wr-loc').value.trim();
+  const text = document.getElementById('wr-text').value.trim();
+  if (!name) { toast('⚠️ Please enter your name'); return; }
+  if (text.length < 10) { toast('⚠️ Please write at least a short review (10+ characters)'); return; }
+  const review = { name, loc: loc || 'Sangli', rating: selectedStar, text, date: new Date().toLocaleDateString('en-IN', {day:'numeric', month:'short', year:'numeric'}) };
+  DB.push('bb_reviews', review);
+  renderReviews();
+  document.getElementById('wr-name').value = '';
+  document.getElementById('wr-loc').value = '';
+  document.getElementById('wr-text').value = '';
+  setStar(5);
+  toast('💛 Thank you for your review! It means a lot to us.');
+}
+</script>
+</body>
+</html>

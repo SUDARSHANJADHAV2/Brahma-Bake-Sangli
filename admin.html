@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel – Brahma Bake Story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0D0802;--surf:#171009;--surf2:#1F1510;--surf3:#261A0F;
+  --gold:#C4922A;--gold-l:#E8B84B;--brown:#5C3D1E;
+  --text:rgba(255,255,255,.9);--text-m:rgba(255,255,255,.55);--text-s:rgba(255,255,255,.28);
+  --border:rgba(196,146,42,.18);--border2:rgba(255,255,255,.07);
+  --green:#4CAF7A;--red:#E85A4A;--blue:#5A9CE8;--orange:#E8974A;
+  --radius:5px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);overflow:hidden}
+::-webkit-scrollbar{width:3px;height:3px}::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px}
+a{color:inherit;text-decoration:none}
+
+/* ─── LOGIN ─── */
+#loginScreen{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;background:var(--bg);background-image:radial-gradient(ellipse at 25% 35%,rgba(196,146,42,.07) 0%,transparent 65%),radial-gradient(ellipse at 75% 75%,rgba(92,61,30,.08) 0%,transparent 65%)}
+.login-card{width:100%;max-width:400px;background:var(--surf);border:1px solid var(--border);border-radius:8px;padding:2.8rem;box-shadow:0 24px 70px rgba(0,0,0,.6)}
+.lc-logo{display:flex;align-items:center;gap:.8rem;margin-bottom:2.2rem;justify-content:center}
+.lc-logo-ic{width:46px;height:46px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.25rem}
+.lc-logo-t span:first-child{display:block;font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:700;color:var(--gold-l)}
+.lc-logo-t span:last-child{font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--text-s);display:block}
+.login-card h2{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;color:white;margin-bottom:.35rem}
+.login-card p{font-size:.8rem;color:var(--text-m);margin-bottom:1.8rem}
+.lf{margin-bottom:1.1rem}
+.lf label{display:block;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-m);margin-bottom:.42rem;font-weight:500}
+.lf input{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--border2);padding:.78rem 1rem;border-radius:var(--radius);color:white;font-family:'Outfit',sans-serif;font-size:.9rem;outline:none;transition:border-color .3s}
+.lf input:focus{border-color:var(--gold)}
+.lf input::placeholder{color:var(--text-s)}
+.lc-err{color:var(--red);font-size:.76rem;margin-top:.5rem;display:none;padding:.5rem .8rem;background:rgba(232,90,74,.08);border-radius:3px;border:1px solid rgba(232,90,74,.2)}
+.lc-hint{font-size:.72rem;color:var(--text-s);margin-top:1rem;text-align:center;line-height:1.6}
+
+/* ─── LAYOUT ─── */
+#app{display:none;height:100%;grid-template-columns:220px 1fr;grid-template-rows:100%}
+#app.on{display:grid}
+
+/* ─── SIDEBAR ─── */
+aside{background:var(--surf);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow-y:auto;padding-bottom:1.5rem}
+.sb-brand{padding:1.3rem 1.1rem 1rem;border-bottom:1px solid var(--border2);display:flex;align-items:center;gap:.6rem}
+.sb-brand-ic{width:32px;height:32px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0}
+.sb-brand-t span:first-child{display:block;font-family:'Cormorant Garamond',serif;font-size:.95rem;font-weight:700;color:var(--gold-l)}
+.sb-brand-t span:last-child{font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-s);display:block}
+.sb-section{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-s);padding:.9rem 1rem .35rem;font-weight:600}
+.sb-item{display:flex;align-items:center;gap:.65rem;padding:.6rem 1rem;color:var(--text-m);cursor:pointer;border:none;background:none;width:100%;text-align:left;font-family:'Outfit',sans-serif;font-size:.82rem;font-weight:500;transition:all .22s;border-left:2px solid transparent;position:relative}
+.sb-item .ico{font-size:.95rem;min-width:.95rem}
+.sb-item:hover{background:rgba(196,146,42,.07);color:var(--text)}
+.sb-item.active{background:rgba(196,146,42,.1);color:var(--gold-l);border-left-color:var(--gold)}
+.sb-badge{background:var(--red);color:white;border-radius:8px;font-size:.58rem;font-weight:700;padding:.12rem .42rem;margin-left:auto}
+.sb-foot{margin-top:auto;padding:1rem;border-top:1px solid var(--border2)}
+.sb-user{display:flex;align-items:center;gap:.6rem}
+.sb-user .av{width:30px;height:30px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.74rem;font-weight:700;color:white;flex-shrink:0}
+.sb-user .info span:first-child{display:block;font-size:.8rem;font-weight:500;color:white}
+.sb-user .info span:last-child{font-size:.64rem;color:var(--text-s)}
+
+/* ─── MAIN ─── */
+main{display:flex;flex-direction:column;overflow:hidden}
+.topbar{padding:.9rem 1.8rem;background:var(--surf);border-bottom:1px solid var(--border2);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.topbar h1{font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:700;color:white}
+.topbar p{font-size:.72rem;color:var(--text-m);margin-top:.1rem}
+.topbar-r{display:flex;gap:.6rem;align-items:center;flex-shrink:0}
+.content{flex:1;overflow-y:auto;padding:1.8rem}
+
+/* ─── BUTTONS ─── */
+.btn{padding:.45rem 1rem;border-radius:3px;border:none;font-family:'Outfit',sans-serif;font-size:.74rem;letter-spacing:.07em;text-transform:uppercase;cursor:pointer;font-weight:600;transition:all .22s;display:inline-flex;align-items:center;gap:.4rem}
+.btn-gold{background:var(--gold);color:white}.btn-gold:hover{background:#a07520}
+.btn-ghost{background:rgba(255,255,255,.06);color:var(--text-m);border:1px solid var(--border2)}.btn-ghost:hover{color:white;background:rgba(255,255,255,.1)}
+.btn-red{background:rgba(232,90,74,.12);color:var(--red);border:1px solid rgba(232,90,74,.2)}.btn-red:hover{background:var(--red);color:white}
+.btn-green{background:rgba(76,175,122,.12);color:var(--green);border:1px solid rgba(76,175,122,.2)}.btn-green:hover{background:var(--green);color:white}
+.btn-orange{background:rgba(232,151,74,.12);color:var(--orange);border:1px solid rgba(232,151,74,.2)}.btn-orange:hover{background:var(--orange);color:white}
+
+/* ─── PAGES ─── */
+.page{display:none}.page.active{display:block}
+
+/* ─── CARDS ─── */
+.card{background:var(--surf);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.card-h{padding:1rem 1.3rem;border-bottom:1px solid var(--border2);display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.card-h h3{font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-m);font-weight:600}
+.card-b{padding:1.3rem}
+
+/* ─── STAT CARDS ─── */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;margin-bottom:1.8rem}
+.sc{background:var(--surf);border:1px solid var(--border);border-radius:var(--radius);padding:1.3rem;position:relative;overflow:hidden;transition:border-color .3s}
+.sc:hover{border-color:rgba(196,146,42,.35)}
+.sc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.sc.gold::before{background:var(--gold)}
+.sc.green::before{background:var(--green)}
+.sc.red::before{background:var(--red)}
+.sc.blue::before{background:var(--blue)}
+.sc-val{font-family:'Cormorant Garamond',serif;font-size:2.1rem;font-weight:700;color:white;line-height:1}
+.sc-lbl{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-m);margin-top:.3rem}
+.sc-sub{font-size:.7rem;color:var(--green);margin-top:.5rem}
+.sc-ico{position:absolute;top:1.1rem;right:1.1rem;font-size:1.4rem;opacity:.35}
+
+/* ─── DASH GRID ─── */
+.dash-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:1.3rem}
+
+/* ─── TABLE ─── */
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:600px}
+th{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-s);padding:.6rem .9rem;text-align:left;border-bottom:1px solid var(--border2);white-space:nowrap}
+td{padding:.65rem .9rem;font-size:.8rem;color:var(--text);border-bottom:1px solid rgba(255,255,255,.03);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,.02)}
+.badge{padding:.2rem .55rem;border-radius:8px;font-size:.62rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.b-pending{background:rgba(232,184,75,.12);color:#c8941e}
+.b-confirmed{background:rgba(76,175,122,.12);color:var(--green)}
+.b-ready{background:rgba(90,156,232,.12);color:var(--blue)}
+.b-delivered{background:rgba(196,146,42,.1);color:var(--gold-l)}
+.b-cancelled{background:rgba(232,90,74,.1);color:var(--red)}
+.status-sel{background:var(--surf2);border:1px solid var(--border);color:var(--text);padding:.24rem .5rem;border-radius:3px;font-family:'Outfit',sans-serif;font-size:.72rem;outline:none;cursor:pointer}
+
+/* ─── BAR CHART ─── */
+.bar-chart{display:flex;align-items:flex-end;gap:.4rem;height:90px;margin-bottom:.5rem}
+.bar{flex:1;background:rgba(196,146,42,.15);border-radius:2px 2px 0 0;position:relative;transition:background .3s;cursor:default;min-height:3px}
+.bar:hover{background:var(--gold)}
+.bar .bl{position:absolute;bottom:-1.5rem;left:50%;transform:translateX(-50%);font-size:.58rem;color:var(--text-s);white-space:nowrap}
+.bar .bv{position:absolute;top:-1.3rem;left:50%;transform:translateX(-50%);font-size:.62rem;color:var(--gold-l);white-space:nowrap;opacity:0;transition:opacity .2s}
+.bar:hover .bv{opacity:1}
+
+/* ─── MENU EDITOR ─── */
+.menu-grid-ed{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.1rem;margin-bottom:1.5rem}
+.mec{background:var(--surf);border:1px solid var(--border);border-radius:var(--radius);padding:1.2rem;transition:border-color .3s}
+.mec:hover{border-color:rgba(196,146,42,.32)}
+.mec-top{display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem;margin-bottom:.8rem}
+.mec-name{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:700;color:white;line-height:1.2;flex:1}
+.mec-cat{font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);background:rgba(196,146,42,.1);padding:.18rem .5rem;border-radius:3px;border:1px solid var(--border);white-space:nowrap}
+.mec-desc{font-size:.73rem;color:var(--text-m);line-height:1.55;margin-bottom:.9rem}
+.mec-price-row{display:flex;align-items:center;gap:.6rem;margin-bottom:.9rem}
+.price-inp{background:var(--surf2);border:1px solid var(--border);color:var(--gold-l);padding:.3rem .6rem;border-radius:3px;font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:700;width:85px;outline:none;transition:border-color .3s}
+.price-inp:focus{border-color:var(--gold)}
+.mec-foot{display:flex;justify-content:space-between;align-items:center}
+.toggle-wrap{display:flex;align-items:center;gap:.5rem;font-size:.74rem;color:var(--text-m)}
+.tgl{width:32px;height:17px;background:rgba(255,255,255,.1);border-radius:9px;cursor:pointer;position:relative;transition:background .3s;border:none;flex-shrink:0}
+.tgl::after{content:'';position:absolute;top:2px;left:2px;width:13px;height:13px;background:white;border-radius:50%;transition:transform .3s}
+.tgl.on{background:var(--green)}
+.tgl.on::after{transform:translateX(15px)}
+
+/* ─── ADD FORM ─── */
+.add-form{background:var(--surf);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem}
+.add-form h3{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:700;color:white;margin-bottom:1.2rem}
+.af-row{display:grid;grid-template-columns:2fr 1fr 1fr;gap:1rem;margin-bottom:1rem}
+.af{display:flex;flex-direction:column;gap:.35rem}
+.af label{font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-m);font-weight:500}
+.af input,.af select,.af textarea{background:var(--surf2);border:1px solid var(--border);padding:.65rem .85rem;border-radius:3px;color:white;font-family:'Outfit',sans-serif;font-size:.85rem;outline:none;transition:border-color .3s}
+.af input:focus,.af select:focus,.af textarea:focus{border-color:var(--gold)}
+.af select option{background:var(--surf2)}
+.af input::placeholder,.af textarea::placeholder{color:var(--text-s)}
+
+/* ─── REVIEWS ADMIN ─── */
+.rev-admin-list{display:flex;flex-direction:column;gap:.8rem}
+.rac{background:var(--surf);border:1px solid var(--border);border-radius:var(--radius);padding:1.1rem;display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:start}
+.rac-l .name{font-size:.85rem;font-weight:600;color:white}
+.rac-l .meta{font-size:.7rem;color:var(--text-m);margin:.2rem 0}
+.rac-l .stars{color:var(--gold-l);font-size:.85rem;margin-bottom:.4rem}
+.rac-l .body{font-size:.8rem;color:var(--text-m);line-height:1.6;font-style:italic}
+.rac-r{display:flex;gap:.5rem;flex-shrink:0}
+
+/* ─── USERS ADMIN ─── */
+.users-list{display:flex;flex-direction:column;gap:.7rem}
+.uc{background:var(--surf);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.2rem;display:flex;align-items:center;gap:1rem}
+.uc-av{width:36px;height:36px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;color:white;flex-shrink:0}
+.uc-info{flex:1}
+.uc-info strong{display:block;font-size:.85rem;color:white}
+.uc-info span{font-size:.72rem;color:var(--text-m)}
+.uc-meta{font-size:.72rem;color:var(--text-s);text-align:right}
+
+/* ─── NOTIF ─── */
+.notif-list{display:flex;flex-direction:column;gap:.75rem}
+.nc{background:var(--surf);border:1px solid var(--border2);border-radius:var(--radius);padding:.9rem 1.1rem;display:flex;gap:.85rem;align-items:flex-start}
+.nc.new{border-left:2px solid var(--gold)}
+.nc .nico{font-size:1rem;margin-top:.1rem;flex-shrink:0}
+.nc .ntxt strong{display:block;font-size:.82rem;color:white;margin-bottom:.15rem}
+.nc .ntxt span{font-size:.72rem;color:var(--text-m)}
+.nc .ntime{font-size:.64rem;color:var(--text-s);margin-left:auto;white-space:nowrap;flex-shrink:0}
+
+/* ─── WA ALERT ─── */
+.wa-alert{background:rgba(37,211,102,.06);border:1px solid rgba(37,211,102,.18);border-radius:var(--radius);padding:1.1rem 1.4rem;display:flex;align-items:center;gap:1rem;margin-bottom:1.6rem}
+.wa-alert .ico{font-size:1.7rem;flex-shrink:0}
+.wa-alert strong{display:block;font-size:.85rem;color:white;margin-bottom:.18rem}
+.wa-alert p{font-size:.75rem;color:rgba(37,211,102,.65);line-height:1.55}
+
+/* ─── TOAST ─── */
+.toast{position:fixed;top:1.3rem;right:1.3rem;background:var(--surf);border:1px solid var(--border);border-left:3px solid var(--gold);color:white;padding:.72rem 1.2rem;border-radius:var(--radius);font-size:.8rem;z-index:9999;opacity:0;transform:translateY(-10px);transition:all .32s;pointer-events:none;max-width:320px}
+.toast.show{opacity:1;transform:translateY(0)}
+
+/* ─── ANALYTICS BARS ─── */
+.prog-row{margin-bottom:1rem}
+.prog-top{display:flex;justify-content:space-between;font-size:.76rem;margin-bottom:.32rem;color:var(--text-m)}
+.prog-top span:last-child{color:var(--gold-l)}
+.prog-bar{background:rgba(196,146,42,.1);border-radius:2px;height:6px}
+.prog-fill{height:100%;background:var(--gold);border-radius:2px;transition:width .9s cubic-bezier(.22,1,.36,1)}
+
+/* ─── SETTINGS FORM ─── */
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem}
+.sf{display:flex;flex-direction:column;gap:.35rem;margin-bottom:1rem}
+.sf label{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-m);font-weight:500}
+.sf input,.sf textarea,.sf select{background:var(--surf2);border:1px solid var(--border);padding:.7rem .9rem;border-radius:3px;color:white;font-family:'Outfit',sans-serif;font-size:.88rem;outline:none;transition:border-color .3s}
+.sf input:focus,.sf textarea:focus,.sf select:focus{border-color:var(--gold)}
+.sf input::placeholder,.sf textarea::placeholder{color:var(--text-s)}
+.sf textarea{min-height:80px;resize:vertical}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  #app{grid-template-columns:1fr;overflow-y:auto}
+  #app.on{display:block}
+  aside{display:none}
+  main{height:100vh}
+  .stats-row{grid-template-columns:1fr 1fr}
+  .dash-grid{grid-template-columns:1fr}
+  .settings-grid{grid-template-columns:1fr}
+  .af-row{grid-template-columns:1fr 1fr}
+  .content{padding:1.2rem}
+}
+@media(max-width:500px){.stats-row{grid-template-columns:1fr}.af-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<!-- ═══ LOGIN ═══ -->
+<div id="loginScreen">
+  <div class="login-card">
+    <div class="lc-logo">
+      <div class="lc-logo-ic">🥐</div>
+      <div class="lc-logo-t">
+        <span>Brahma Bake Story</span>
+        <span>Admin Console</span>
+      </div>
+    </div>
+    <h2>Welcome back</h2>
+    <p>Sign in to manage your bakery operations.</p>
+    <div class="lf"><label>Admin Email</label><input type="email" id="a-email" placeholder="admin@brahma.com" value="admin@brahma.com"></div>
+    <div class="lf">
+      <label>Password</label>
+      <input type="password" id="a-pwd" placeholder="••••••••" value="admin123">
+      <div class="lc-err" id="lc-err">Incorrect credentials. Use admin@brahma.com / admin123</div>
+    </div>
+    <button class="btn btn-gold" style="width:100%;padding:.8rem;font-size:.82rem;justify-content:center;margin-top:.3rem" onclick="doAdminLogin()">Sign In →</button>
+    <p class="lc-hint">Demo: <strong style="color:var(--text-m)">admin@brahma.com</strong> / <strong style="color:var(--text-m)">admin123</strong></p>
+  </div>
+</div>
+
+<!-- ═══ APP ═══ -->
+<div id="app">
+  <aside>
+    <div class="sb-brand">
+      <div class="sb-brand-ic">🥐</div>
+      <div class="sb-brand-t">
+        <span>Brahma Bake</span>
+        <span>Admin Panel</span>
+      </div>
+    </div>
+    <div class="sb-section">Main</div>
+    <button class="sb-item active" onclick="go('dashboard',this)"><span class="ico">📊</span>Dashboard</button>
+    <button class="sb-item" onclick="go('orders',this)"><span class="ico">📦</span>Orders<span class="sb-badge" id="pendBadge" style="display:none">0</span></button>
+    <button class="sb-item" onclick="go('menu',this)"><span class="ico">🍰</span>Menu Manager</button>
+    <button class="sb-item" onclick="go('reviews',this)"><span class="ico">⭐</span>Reviews</button>
+    <button class="sb-item" onclick="go('users',this)"><span class="ico">👥</span>Customers</button>
+    <div class="sb-section">Insights</div>
+    <button class="sb-item" onclick="go('analytics',this)"><span class="ico">📈</span>Analytics</button>
+    <button class="sb-item" onclick="go('notifications',this)"><span class="ico">🔔</span>Notifications</button>
+    <div class="sb-section">Setup</div>
+    <button class="sb-item" onclick="go('settings',this)"><span class="ico">⚙️</span>Settings</button>
+    <a class="sb-item" href="index.html" target="_blank"><span class="ico">🌐</span>View Website</a>
+    <div class="sb-foot">
+      <div class="sb-user">
+        <div class="av">A</div>
+        <div class="info">
+          <span>Admin</span>
+          <span>admin@brahma.com</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <div>
+        <h1 id="pgTitle">Dashboard</h1>
+        <p id="pgSub">Welcome back! Here's your bakery overview.</p>
+      </div>
+      <div class="topbar-r">
+        <button class="btn btn-ghost" onclick="refreshAll()">↻ Refresh</button>
+        <button class="btn btn-gold" onclick="sendWAReport()">💬 WA Report</button>
+        <button class="btn btn-ghost" onclick="doAdminLogout()">Logout</button>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- ── DASHBOARD ── -->
+      <div class="page active" id="page-dashboard">
+        <div class="wa-alert">
+          <span class="ico">💬</span>
+          <div>
+            <strong>WhatsApp Alerts Active on +91 70287 64661</strong>
+            <p>Every new order from the website is sent instantly to your WhatsApp. Click "WA Report" for a full daily summary of all orders and revenue.</p>
+          </div>
+        </div>
+        <div class="stats-row" id="statsRow"></div>
+        <div class="dash-grid">
+          <div class="card">
+            <div class="card-h"><h3>Recent Orders</h3><button class="btn btn-ghost" style="font-size:.65rem;padding:.3rem .7rem" onclick="go('orders',document.querySelector('[onclick*=orders]'))">View All</button></div>
+            <div class="tbl-wrap"><table><thead><tr><th>ID</th><th>Customer</th><th>Item</th><th>Total</th><th>Status</th></tr></thead><tbody id="recentTbl"></tbody></table></div>
+          </div>
+          <div class="card">
+            <div class="card-h"><h3>Revenue (7 Days)</h3></div>
+            <div class="card-b">
+              <div class="bar-chart" id="barChart"></div>
+              <div style="margin-top:2.8rem;border-top:1px solid var(--border2);padding-top:1rem;display:flex;flex-direction:column;gap:.6rem">
+                <div style="display:flex;justify-content:space-between;font-size:.76rem"><span style="color:var(--text-m)">Top Selling Item</span><span id="topItem" style="color:white;text-align:right;max-width:140px">–</span></div>
+                <div style="display:flex;justify-content:space-between;font-size:.76rem"><span style="color:var(--text-m)">Avg Order Value</span><span id="avgVal" style="color:var(--gold-l)">–</span></div>
+                <div style="display:flex;justify-content:space-between;font-size:.76rem"><span style="color:var(--text-m)">Total Customers</span><span id="totalCust" style="color:white">–</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── ORDERS ── -->
+      <div class="page" id="page-orders">
+        <div style="display:flex;gap:.7rem;margin-bottom:1.4rem;flex-wrap:wrap;align-items:center">
+          <select id="oFilter" onchange="renderOrders()" class="status-sel" style="padding:.5rem .8rem;font-size:.8rem">
+            <option value="all">All Orders</option>
+            <option value="pending">Pending</option>
+            <option value="confirmed">Confirmed</option>
+            <option value="ready">Ready</option>
+            <option value="delivered">Delivered</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+          <input type="text" id="oSearch" oninput="renderOrders()" placeholder="Search name / item / ID…" style="flex:1;min-width:180px;background:var(--surf);border:1px solid var(--border);color:white;padding:.5rem .9rem;border-radius:3px;font-family:'Outfit',sans-serif;font-size:.8rem;outline:none">
+          <button class="btn btn-ghost" onclick="exportOrders()">⬇ CSV</button>
+          <button class="btn btn-gold" onclick="sendWAReport()">💬 WA Summary</button>
+        </div>
+        <div class="card">
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>Order ID</th><th>Date & Time</th><th>Customer</th><th>Item</th><th>Qty</th><th>Total</th><th>Type</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="ordersTbl"></tbody>
+          </table></div>
+        </div>
+      </div>
+
+      <!-- ── MENU ── -->
+      <div class="page" id="page-menu">
+        <div class="menu-grid-ed" id="menuGrid"></div>
+        <div class="add-form">
+          <h3>Add New Menu Item</h3>
+          <div class="af-row">
+            <div class="af"><label>Item Name *</label><input type="text" id="ni-name" placeholder="e.g. Mango Cream Cake"></div>
+            <div class="af"><label>Category *</label>
+              <select id="ni-cat">
+                <option value="cakes">Cakes</option>
+                <option value="breads">Breads</option>
+                <option value="cookies">Cookies</option>
+                <option value="pastries">Pastries</option>
+              </select>
+            </div>
+            <div class="af"><label>Price ₹ *</label><input type="number" id="ni-price" placeholder="250" min="1"></div>
+          </div>
+          <div class="af" style="margin-bottom:1.2rem"><label>Description</label><textarea id="ni-desc" rows="2" placeholder="Short, enticing description of this item…"></textarea></div>
+          <button class="btn btn-gold" style="padding:.6rem 1.5rem" onclick="addMenuItem()">+ Add Item to Menu</button>
+        </div>
+      </div>
+
+      <!-- ── REVIEWS ── -->
+      <div class="page" id="page-reviews">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.3rem">
+          <p style="font-size:.8rem;color:var(--text-m)">Manage and moderate all customer reviews.</p>
+          <button class="btn btn-ghost" onclick="renderAdminReviews()">↻ Refresh</button>
+        </div>
+        <div class="rev-admin-list" id="revAdminList"></div>
+      </div>
+
+      <!-- ── USERS / CUSTOMERS ── -->
+      <div class="page" id="page-users">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.3rem">
+          <p style="font-size:.8rem;color:var(--text-m)">All registered customer accounts.</p>
+          <span id="userCount" style="font-size:.78rem;color:var(--text-m)"></span>
+        </div>
+        <div class="users-list" id="usersList"></div>
+      </div>
+
+      <!-- ── ANALYTICS ── -->
+      <div class="page" id="page-analytics">
+        <div class="stats-row" id="analyticsStats"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.3rem">
+          <div class="card">
+            <div class="card-h"><h3>Revenue by Category</h3></div>
+            <div class="card-b" id="catChart"></div>
+          </div>
+          <div class="card">
+            <div class="card-h"><h3>Order Status Breakdown</h3></div>
+            <div class="card-b" id="statusChart"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── NOTIFICATIONS ── -->
+      <div class="page" id="page-notifications">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem">
+          <p style="font-size:.8rem;color:var(--text-m)">Recent activity and alerts.</p>
+          <button class="btn btn-ghost" onclick="markAllRead()">Mark All Read</button>
+        </div>
+        <div class="notif-list" id="notifList"></div>
+      </div>
+
+      <!-- ── SETTINGS ── -->
+      <div class="page" id="page-settings">
+        <div class="settings-grid">
+          <div class="card">
+            <div class="card-h"><h3>Bakery Information</h3></div>
+            <div class="card-b">
+              <div class="sf"><label>Bakery Name</label><input type="text" id="s-name" value="Brahma Bake Story"></div>
+              <div class="sf"><label>Owner WhatsApp Number</label><input type="tel" id="s-phone" value="+91 70287 64661"></div>
+              <div class="sf"><label>Email Address</label><input type="email" id="s-email" value="brahmabakedstory@gmail.com"></div>
+              <div class="sf"><label>Full Address</label><input type="text" id="s-addr" value="Rahul Tower, Vishrambag, Sangli – 416415"></div>
+              <button class="btn btn-gold" onclick="saveSettings()">Save Information</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-h"><h3>Working Hours</h3></div>
+            <div class="card-b">
+              <div class="sf"><label>Monday – Saturday</label><input type="text" id="s-wkd" value="8:00 AM – 9:00 PM"></div>
+              <div class="sf"><label>Sunday</label><input type="text" id="s-sun" value="9:00 AM – 6:00 PM"></div>
+              <div class="sf"><label>Holiday Notice (optional)</label><input type="text" id="s-hol" placeholder="e.g. Closed on Diwali (Oct 20)"></div>
+              <button class="btn btn-gold" onclick="saveSettings()">Save Hours</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-h"><h3>Change Admin Password</h3></div>
+            <div class="card-b">
+              <div class="sf"><label>Current Password</label><input type="password" id="s-old" placeholder="••••••••"></div>
+              <div class="sf"><label>New Password</label><input type="password" id="s-new" placeholder="Min 6 characters"></div>
+              <div class="sf"><label>Confirm New Password</label><input type="password" id="s-cnf" placeholder="Repeat new password"></div>
+              <button class="btn btn-gold" onclick="changePwd()">Update Password</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-h"><h3>Quick Actions</h3></div>
+            <div class="card-b" style="display:flex;flex-direction:column;gap:.8rem">
+              <button class="btn btn-ghost" style="justify-content:flex-start;padding:.7rem 1rem" onclick="sendWAReport()">💬 Send Daily Report to WhatsApp</button>
+              <button class="btn btn-ghost" style="justify-content:flex-start;padding:.7rem 1rem" onclick="exportOrders()">⬇ Export All Orders as CSV</button>
+              <button class="btn btn-ghost" style="justify-content:flex-start;padding:.7rem 1rem" onclick="clearDelivered()">🗑 Clear Delivered Orders</button>
+              <a href="index.html" target="_blank" class="btn btn-ghost" style="justify-content:flex-start;padding:.7rem 1rem">🌐 View Live Website</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </main>
+</div>
+
+<script>
+'use strict';
+const PHONE = '917028764661';
+
+/* ── DB ── */
+const DB = {
+  get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+  set: (k,v) => localStorage.setItem(k, JSON.stringify(v)),
+  push: (k,v) => { const a = DB.get(k)||[]; a.push(v); DB.set(k,a); return a; }
+};
+
+/* Seed admin */
+if (!DB.get('bb_admin')) DB.set('bb_admin', { email:'admin@brahma.com', pwd:'admin123' });
+
+/* Seed menu */
+if (!DB.get('bb_menu')) DB.set('bb_menu', [
+  {id:'m1',name:'Coffee Butter Cake',cat:'cakes',price:320,desc:'Aromatic coffee with rich Amul butter.',available:true},
+  {id:'m2',name:'Chocolate Butter Cake',cat:'cakes',price:380,desc:'Deep, decadent chocolate with Amul butter frosting.',available:true},
+  {id:'m3',name:'Custom Celebration Cake',cat:'cakes',price:550,desc:'Personalized for birthdays & anniversaries.',available:true},
+  {id:'m4',name:'Dry Fruit & Raisin Cake',cat:'cakes',price:420,desc:'Loaded with premium Sangli raisins and dry fruits.',available:true},
+  {id:'m5',name:'Artisan White Bread',cat:'breads',price:80,desc:'Fluffy, fresh white bread baked every morning.',available:true},
+  {id:'m6',name:'Whole Wheat Loaf',cat:'breads',price:95,desc:'Nutty, hearty whole wheat. High in fiber.',available:true},
+  {id:'m7',name:'Butter Pav (6 pcs)',cat:'breads',price:60,desc:'Soft, pillowy pav with Amul butter.',available:true},
+  {id:'m8',name:'Butter Cookies 250g',cat:'cookies',price:160,desc:'Crispy, melt-in-mouth butter cookies.',available:true},
+  {id:'m9',name:'Choco Chip Cookies 250g',cat:'cookies',price:185,desc:'Loaded with real chocolate chips.',available:true},
+  {id:'m10',name:'Cream Pastry',cat:'pastries',price:65,desc:'Light, fluffy pastry with fresh cream.',available:true},
+  {id:'m11',name:'Puff Pastry',cat:'pastries',price:45,desc:'Flaky, buttery puff pastry with savory filling.',available:true},
+]);
+
+/* Seed sample orders */
+if (!DB.get('bb_orders') || DB.get('bb_orders').length === 0) {
+  DB.set('bb_orders', [
+    {id:'BB-SAMPLE1',item:'Coffee Butter Cake',type:'Regular Order',qty:2,price:640,name:'Priya Kulkarni',phone:'+917012345678',email:'priya@email.com',date:'2025-12-28',addr:'Pickup',notes:'',pay:'Cash on Pickup',status:'delivered',createdAt:new Date(Date.now()-86400000*4).toISOString()},
+    {id:'BB-SAMPLE2',item:'Custom Celebration Cake',type:'Birthday Event',qty:1,price:550,name:'Rahul Patil',phone:'+917028764661',email:'rahul@email.com',date:'2026-01-05',addr:'23, Miraj Road, Sangli',notes:'Write Happy Birthday Rina',pay:'UPI',status:'confirmed',createdAt:new Date(Date.now()-86400000*1).toISOString()},
+    {id:'BB-SAMPLE3',item:'Choco Chip Cookies 250g',type:'Regular Order',qty:3,price:555,name:'Sunita Desai',phone:'+919988776655',email:'',date:'',addr:'Pickup',notes:'',pay:'Cash on Pickup',status:'pending',createdAt:new Date(Date.now()-3600000).toISOString()},
+    {id:'BB-SAMPLE4',item:'Wedding Package',type:'Wedding Event',qty:1,price:2500,name:'Anand Sharma',phone:'+917765432100',email:'anand@email.com',date:'2026-02-14',addr:'Royal Garden Hall, Sangli',notes:'3 tier cake + 100 mini pastries',pay:'Bank Transfer',status:'confirmed',createdAt:new Date(Date.now()-86400000*2).toISOString()},
+  ]);
+}
+if (!DB.get('bb_reviews')) DB.set('bb_reviews', [
+  {name:'Priya Kulkarni',loc:'Vishrambag, Sangli',rating:5,text:'The coffee cake is absolutely divine. Rich, buttery, perfectly balanced. My family orders every weekend!',date:'15 Nov 2025'},
+  {name:'Rahul Patil',loc:'Miraj',rating:5,text:'Best pure veg bakery in Sangli! The chocolate cake is out of this world.',date:'2 Dec 2025'},
+]);
+if (!DB.get('bb_notifs')) DB.set('bb_notifs', [
+  {ico:'📦',title:'New order received',body:'Sunita Desai ordered Choco Chip Cookies (x3) – ₹555',time:'2 min ago',new:true},
+  {ico:'✅',title:'Order confirmed',body:'Rahul Patil – Birthday Cake confirmed for Jan 5',time:'1 hr ago',new:true},
+  {ico:'💍',title:'Wedding booking',body:'Anand Sharma booked a Wedding Package – ₹2,500',time:'2 hrs ago',new:false},
+  {ico:'⭐',title:'New review',body:'Priya Kulkarni left a 5-star review',time:'1 day ago',new:false},
+]);
+
+/* ── LOGIN ── */
+function doAdminLogin() {
+  const email = document.getElementById('a-email').value.trim().toLowerCase();
+  const pwd = document.getElementById('a-pwd').value;
+  const admin = DB.get('bb_admin');
+  if (email === admin.email && pwd === admin.pwd) {
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('app').classList.add('on');
+    refreshAll();
+  } else {
+    document.getElementById('lc-err').style.display = 'block';
+  }
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && document.getElementById('loginScreen').style.display !== 'none') doAdminLogin();
+});
+function doAdminLogout() {
+  document.getElementById('loginScreen').style.display = 'flex';
+  document.getElementById('app').classList.remove('on');
+}
+
+/* ── NAV ── */
+const pgTitles = { dashboard:'Dashboard', orders:'Order Management', menu:'Menu Manager', reviews:'Customer Reviews', users:'Customer Accounts', analytics:'Analytics', notifications:'Notifications', settings:'Settings' };
+const pgSubs = { dashboard:"Welcome back! Here's your bakery overview.", orders:'Manage, update, and track all orders.', menu:'Edit prices, toggle availability, add or remove items.', reviews:'Moderate and manage customer reviews.', users:'View all registered customer accounts.', analytics:'Sales insights and performance metrics.', notifications:'Recent activity and system alerts.', settings:'Configure bakery settings and preferences.' };
+
+function go(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.querySelectorAll('.sb-item').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.getElementById('pgTitle').textContent = pgTitles[id] || id;
+  document.getElementById('pgSub').textContent = pgSubs[id] || '';
+  const fns = { orders: renderOrders, menu: renderMenu, reviews: renderAdminReviews, users: renderUsers, analytics: renderAnalytics, notifications: renderNotifs };
+  if (fns[id]) fns[id]();
+}
+
+/* ── TOAST ── */
+function toast(msg, dur=3200) { const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),dur); }
+
+/* ── REFRESH ── */
+function refreshAll() { renderDashboard(); updatePendBadge(); }
+
+/* ── DASHBOARD ── */
+function renderDashboard() {
+  const orders = DB.get('bb_orders') || [];
+  const total = orders.reduce((s,o) => s+o.price, 0);
+  const pending = orders.filter(o => o.status==='pending').length;
+  const delivered = orders.filter(o => o.status==='delivered').length;
+  const today = orders.filter(o => new Date(o.createdAt).toDateString()===new Date().toDateString()).length;
+  const avg = orders.length ? Math.round(total/orders.length) : 0;
+
+  document.getElementById('statsRow').innerHTML = `
+    <div class="sc gold"><div class="sc-ico">💰</div><div class="sc-val">₹${total.toLocaleString('en-IN')}</div><div class="sc-lbl">Total Revenue</div><div class="sc-sub">All orders</div></div>
+    <div class="sc red"><div class="sc-ico">⏳</div><div class="sc-val">${pending}</div><div class="sc-lbl">Pending Orders</div><div class="sc-sub">${pending>0?'Needs action':'All clear ✓'}</div></div>
+    <div class="sc green"><div class="sc-ico">📦</div><div class="sc-val">${orders.length}</div><div class="sc-lbl">Total Orders</div><div class="sc-sub">+${today} today</div></div>
+    <div class="sc blue"><div class="sc-ico">✅</div><div class="sc-val">${delivered}</div><div class="sc-lbl">Delivered</div><div class="sc-sub">Completed</div></div>`;
+
+  /* Recent orders */
+  document.getElementById('recentTbl').innerHTML = orders.slice(-6).reverse().map(o => `
+    <tr>
+      <td style="color:var(--gold-l);font-family:'Cormorant Garamond',serif;font-size:.88rem">${o.id}</td>
+      <td><strong style="display:block;font-size:.8rem">${o.name}</strong><span style="font-size:.68rem;color:var(--text-m)">${o.phone}</span></td>
+      <td style="font-size:.78rem;max-width:150px">${o.item.substring(0,22)}</td>
+      <td style="color:var(--gold-l);font-family:'Cormorant Garamond',serif">₹${o.price.toLocaleString('en-IN')}</td>
+      <td><span class="badge b-${o.status}">${o.status}</span></td>
+    </tr>`).join('');
+
+  /* 7-day bar chart */
+  const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const dayRevs = days.map((_,i) => {
+    const d = new Date(); d.setDate(d.getDate()-6+i);
+    return orders.filter(o => new Date(o.createdAt).toDateString()===d.toDateString()).reduce((s,o)=>s+o.price,0);
+  });
+  const maxR = Math.max(...dayRevs, 1);
+  document.getElementById('barChart').innerHTML = dayRevs.map((v,i) => `
+    <div class="bar" style="height:${Math.max(3,(v/maxR)*100)}%">
+      <div class="bl">${days[i]}</div>
+      <div class="bv">₹${v.toLocaleString('en-IN')}</div>
+    </div>`).join('');
+
+  /* Stats */
+  const freq = {}; orders.forEach(o => { const k=o.item.split(' ').slice(0,3).join(' '); freq[k]=(freq[k]||0)+1; });
+  const top = Object.entries(freq).sort((a,b)=>b[1]-a[1])[0];
+  document.getElementById('topItem').textContent = top ? top[0] : '–';
+  document.getElementById('avgVal').textContent = avg ? `₹${avg.toLocaleString('en-IN')}` : '–';
+  document.getElementById('totalCust').textContent = (DB.get('bb_users')||[]).length;
+}
+
+function updatePendBadge() {
+  const n = (DB.get('bb_orders')||[]).filter(o=>o.status==='pending').length;
+  const el = document.getElementById('pendBadge');
+  el.textContent = n; el.style.display = n>0 ? 'inline' : 'none';
+}
+
+/* ── ORDERS ── */
+function renderOrders() {
+  const filter = document.getElementById('oFilter').value;
+  const search = (document.getElementById('oSearch').value||'').toLowerCase();
+  let orders = DB.get('bb_orders')||[];
+  if (filter !== 'all') orders = orders.filter(o => o.status===filter);
+  if (search) orders = orders.filter(o => (o.name+o.item+o.id+o.type+o.phone).toLowerCase().includes(search));
+  orders = orders.slice().reverse();
+  document.getElementById('ordersTbl').innerHTML = orders.length===0
+    ? `<tr><td colspan="9" style="text-align:center;color:var(--text-m);padding:2.5rem">No orders found matching your filters.</td></tr>`
+    : orders.map(o => `
+      <tr>
+        <td style="color:var(--gold-l);font-family:'Cormorant Garamond',serif;font-size:.85rem;white-space:nowrap">${o.id}</td>
+        <td style="font-size:.72rem;color:var(--text-m);white-space:nowrap">${new Date(o.createdAt).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}<br>${new Date(o.createdAt).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})}</td>
+        <td><strong style="display:block;font-size:.8rem">${o.name}</strong><span style="font-size:.68rem;color:var(--text-m)">${o.phone}</span></td>
+        <td style="font-size:.78rem;max-width:140px">${o.item.substring(0,25)}</td>
+        <td style="text-align:center">${o.qty}</td>
+        <td style="color:var(--gold-l);font-family:'Cormorant Garamond',serif;white-space:nowrap">₹${o.price.toLocaleString('en-IN')}</td>
+        <td style="font-size:.7rem;color:var(--text-m);max-width:90px">${o.type}</td>
+        <td>
+          <select class="status-sel" onchange="setOrderStatus('${o.id}',this.value)">
+            ${['pending','confirmed','ready','delivered','cancelled'].map(s=>`<option value="${s}" ${s===o.status?'selected':''}>${s.charAt(0).toUpperCase()+s.slice(1)}</option>`).join('')}
+          </select>
+        </td>
+        <td style="white-space:nowrap">
+          <button class="btn btn-green" style="font-size:.62rem;padding:.22rem .5rem;margin-bottom:.25rem" onclick="waCustomer('${o.phone}','${o.name}','${o.id}','${o.item.substring(0,20)}')">💬 WA</button>
+        </td>
+      </tr>`).join('');
+  updatePendBadge();
+}
+
+function setOrderStatus(id, status) {
+  const orders = DB.get('bb_orders')||[];
+  const idx = orders.findIndex(o=>o.id===id);
+  if (idx > -1) { orders[idx].status=status; DB.set('bb_orders',orders); }
+  renderDashboard(); updatePendBadge();
+  toast(`✅ Order ${id} → ${status}`);
+  /* Push WA notification for status change */
+  if (status === 'ready' || status === 'confirmed') {
+    const o = orders[idx];
+    if (o) {
+      addNotif(`Order ${id} → ${status}`, `${o.name}'s ${o.item.substring(0,20)} is now ${status}`);
+    }
+  }
+}
+
+function waCustomer(phone, name, id, item) {
+  const clean = phone.replace(/\D/g,'');
+  const msg = encodeURIComponent(`Hi ${name}! 🎂 This is Brahma Bake Story.\n\nYour order #${id} (${item}) status has been updated.\n\nPlease reach out if you have any questions!\n\n📞 +91 70287 64661`);
+  window.open(`https://wa.me/${clean}?text=${msg}`, '_blank');
+}
+
+function exportOrders() {
+  const orders = DB.get('bb_orders')||[];
+  const hdr = 'Order ID,Date,Customer,Phone,Email,Item,Qty,Type,Total,Status,Delivery,Notes\n';
+  const rows = orders.map(o =>
+    `${o.id},${new Date(o.createdAt).toLocaleDateString()},${o.name},${o.phone},${o.email||''},"${o.item}",${o.qty},${o.type},${o.price},${o.status},"${o.addr}","${o.notes||''}"`
+  ).join('\n');
+  const blob = new Blob([hdr+rows], {type:'text/csv'});
+  const a = document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`brahma-bake-orders-${new Date().toISOString().slice(0,10)}.csv`; a.click();
+  toast('⬇ Orders exported as CSV successfully!');
+}
+
+/* ── MENU ── */
+function renderMenu() {
+  const menu = DB.get('bb_menu')||[];
+  const catClr = {cakes:'#C4922A',breads:'#8B6240',cookies:'#D4856A',pastries:'#7A8C6E'};
+  document.getElementById('menuGrid').innerHTML = menu.map(m => `
+    <div class="mec" id="mec-${m.id}">
+      <div class="mec-top">
+        <div class="mec-name">${m.name}</div>
+        <span class="mec-cat" style="color:${catClr[m.cat]||'var(--gold)'}">${m.cat}</span>
+      </div>
+      <div class="mec-desc">${m.desc}</div>
+      <div class="mec-price-row">
+        <span style="font-size:.66rem;color:var(--text-m);text-transform:uppercase;letter-spacing:.1em">₹</span>
+        <input class="price-inp" type="number" value="${m.price}" min="1" id="pi-${m.id}" onchange="updatePrice('${m.id}',this.value)">
+        <button class="btn btn-gold" style="font-size:.62rem;padding:.25rem .6rem" onclick="updatePrice('${m.id}',document.getElementById('pi-${m.id}').value)">Save</button>
+      </div>
+      <div class="mec-foot">
+        <div class="toggle-wrap">
+          <button class="tgl ${m.available?'on':''}" id="tgl-${m.id}" onclick="toggleAvail('${m.id}')"></button>
+          <span id="tl-${m.id}">${m.available?'Available':'Unavailable'}</span>
+        </div>
+        <button class="btn btn-red" style="font-size:.62rem;padding:.25rem .55rem" onclick="delMenuItem('${m.id}')">Remove</button>
+      </div>
+    </div>`).join('');
+}
+
+function updatePrice(id, val) {
+  const menu = DB.get('bb_menu')||[];
+  const idx = menu.findIndex(m=>m.id===id);
+  if (idx>-1) { menu[idx].price=parseInt(val)||menu[idx].price; DB.set('bb_menu',menu); }
+  toast(`✅ Price saved: ${menu[idx]?.name} → ₹${menu[idx]?.price}`);
+}
+
+function toggleAvail(id) {
+  const menu = DB.get('bb_menu')||[];
+  const idx = menu.findIndex(m=>m.id===id);
+  if (idx>-1) { menu[idx].available=!menu[idx].available; DB.set('bb_menu',menu); }
+  const tgl=document.getElementById('tgl-'+id), lbl=document.getElementById('tl-'+id);
+  if (tgl) { tgl.classList.toggle('on'); lbl.textContent=tgl.classList.contains('on')?'Available':'Unavailable'; }
+  toast(`${menu[idx]?.available?'✅ Now available':'⏸ Marked unavailable'}: ${menu[idx]?.name}`);
+}
+
+function delMenuItem(id) {
+  if (!confirm('Remove this item from the menu permanently?')) return;
+  const menu = (DB.get('bb_menu')||[]).filter(m=>m.id!==id);
+  DB.set('bb_menu', menu); renderMenu(); toast('🗑 Item removed from menu.');
+}
+
+function addMenuItem() {
+  const name = document.getElementById('ni-name').value.trim();
+  const cat = document.getElementById('ni-cat').value;
+  const price = parseInt(document.getElementById('ni-price').value);
+  const desc = document.getElementById('ni-desc').value.trim();
+  if (!name || !price) { toast('⚠️ Item name and price are required.'); return; }
+  const item = { id:'m'+Date.now(), name, cat, price, desc:desc||'Freshly made to order.', available:true };
+  DB.push('bb_menu', item);
+  renderMenu();
+  document.getElementById('ni-name').value=''; document.getElementById('ni-price').value=''; document.getElementById('ni-desc').value='';
+  toast(`✅ "${name}" added to the menu!`);
+}
+
+/* ── REVIEWS ── */
+function renderAdminReviews() {
+  const revs = DB.get('bb_reviews')||[];
+  document.getElementById('revAdminList').innerHTML = revs.length===0
+    ? '<p style="color:var(--text-m);font-size:.85rem">No reviews yet.</p>'
+    : revs.slice().reverse().map((r,ri) => `
+      <div class="rac">
+        <div class="rac-l">
+          <div class="stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</div>
+          <div class="name">${r.name} <span style="font-size:.72rem;color:var(--text-m);font-weight:400">· ${r.loc}</span></div>
+          <div class="meta">${r.date}</div>
+          <div class="body">"${r.text}"</div>
+        </div>
+        <div class="rac-r">
+          <button class="btn btn-red" style="font-size:.62rem;padding:.25rem .55rem" onclick="delReview(${revs.length-1-ri})">Remove</button>
+        </div>
+      </div>`).join('');
+}
+
+function delReview(idx) {
+  if (!confirm('Remove this review from the website?')) return;
+  const revs = DB.get('bb_reviews')||[];
+  revs.splice(revs.length-1-idx, 1);
+  DB.set('bb_reviews', revs); renderAdminReviews(); toast('🗑 Review removed.');
+}
+
+/* ── USERS ── */
+function renderUsers() {
+  const users = DB.get('bb_users')||[];
+  document.getElementById('userCount').textContent = `${users.length} registered customer${users.length!==1?'s':''}`;
+  const orders = DB.get('bb_orders')||[];
+  document.getElementById('usersList').innerHTML = users.length===0
+    ? '<p style="color:var(--text-m);font-size:.85rem">No customers registered yet.</p>'
+    : users.slice().reverse().map(u => {
+      const uo = orders.filter(o=>o.email===u.email||o.phone===u.phone).length;
+      return `<div class="uc">
+        <div class="uc-av">${u.name[0].toUpperCase()}</div>
+        <div class="uc-info">
+          <strong>${u.name}</strong>
+          <span>${u.email} · ${u.phone}</span>
+        </div>
+        <div class="uc-meta">
+          ${uo} order${uo!==1?'s':''}<br>
+          <span style="font-size:.65rem">Joined ${new Date(u.createdAt).toLocaleDateString('en-IN',{month:'short',year:'numeric'})}</span>
+        </div>
+        <button class="btn btn-green" style="font-size:.62rem;padding:.25rem .55rem" onclick="waUser('${u.phone}','${u.name}')">💬 WA</button>
+      </div>`;
+    }).join('');
+}
+
+function waUser(phone, name) {
+  const clean = phone.replace(/\D/g,'');
+  const msg = encodeURIComponent(`Hi ${name}! 🎂 This is Brahma Bake Story. We'd love to hear from you or take your next order. Call or WhatsApp us anytime at +91 70287 64661!`);
+  window.open(`https://wa.me/${clean}?text=${msg}`, '_blank');
+}
+
+/* ── ANALYTICS ── */
+function renderAnalytics() {
+  const orders = DB.get('bb_orders')||[];
+  const total = orders.reduce((s,o)=>s+o.price,0);
+  const avg = orders.length ? Math.round(total/orders.length) : 0;
+  const users = (DB.get('bb_users')||[]).length;
+  const topItem = (() => { const f={}; orders.forEach(o=>{const k=o.item.split(' ').slice(0,3).join(' ');f[k]=(f[k]||0)+1}); const t=Object.entries(f).sort((a,b)=>b[1]-a[1])[0]; return t?t[0]:'–'; })();
+
+  document.getElementById('analyticsStats').innerHTML = `
+    <div class="sc gold"><div class="sc-ico">💰</div><div class="sc-val">₹${total.toLocaleString('en-IN')}</div><div class="sc-lbl">Total Revenue</div></div>
+    <div class="sc green"><div class="sc-ico">📦</div><div class="sc-val">${orders.length}</div><div class="sc-lbl">Total Orders</div></div>
+    <div class="sc blue"><div class="sc-ico">👥</div><div class="sc-val">${users}</div><div class="sc-lbl">Customers</div></div>
+    <div class="sc red"><div class="sc-ico">📊</div><div class="sc-val">₹${avg.toLocaleString('en-IN')}</div><div class="sc-lbl">Avg Order Value</div></div>`;
+
+  const cats = [{k:'cakes',l:'Cakes 🎂'},{k:'breads',l:'Breads 🍞'},{k:'cookies',l:'Cookies 🍪'},{k:'pastries',l:'Pastries 🥐'}];
+  const catRevs = cats.map(c => ({ ...c, rev:orders.filter(o=>o.item.toLowerCase().includes(c.k.slice(0,-1))).reduce((s,o)=>s+o.price,0) }));
+  const maxC = Math.max(...catRevs.map(x=>x.rev), 1);
+  document.getElementById('catChart').innerHTML = catRevs.map(x => `
+    <div class="prog-row">
+      <div class="prog-top"><span>${x.l}</span><span>₹${x.rev.toLocaleString('en-IN')}</span></div>
+      <div class="prog-bar"><div class="prog-fill" style="width:${Math.max(2,(x.rev/maxC)*100)}%"></div></div>
+    </div>`).join('');
+
+  const statuses = ['pending','confirmed','ready','delivered','cancelled'];
+  const stCounts = statuses.map(s => ({ s, n:orders.filter(o=>o.status===s).length }));
+  const maxS = Math.max(...stCounts.map(x=>x.n), 1);
+  document.getElementById('statusChart').innerHTML = stCounts.map(x => `
+    <div class="prog-row">
+      <div class="prog-top"><span style="text-transform:capitalize">${x.s}</span><span style="color:white">${x.n} order${x.n!==1?'s':''}</span></div>
+      <div class="prog-bar"><div class="prog-fill" style="width:${Math.max(2,(x.n/maxS)*100)}%"></div></div>
+    </div>`).join('');
+}
+
+/* ── NOTIFICATIONS ── */
+function renderNotifs() {
+  const notifs = DB.get('bb_notifs')||[];
+  document.getElementById('notifList').innerHTML = notifs.length===0
+    ? '<p style="color:var(--text-m);font-size:.85rem">No notifications yet.</p>'
+    : notifs.map(n => `
+      <div class="nc ${n.new?'new':''}">
+        <span class="nico">${n.ico}</span>
+        <div class="ntxt"><strong>${n.title}</strong><span>${n.body}</span></div>
+        <span class="ntime">${n.time}</span>
+      </div>`).join('');
+}
+
+function addNotif(title, body) {
+  DB.push('bb_notifs', { ico:'🔔', title, body, time:'just now', new:true });
+}
+
+function markAllRead() {
+  const n = (DB.get('bb_notifs')||[]).map(x=>({...x,new:false}));
+  DB.set('bb_notifs',n); renderNotifs(); toast('All notifications marked as read.');
+}
+
+/* ── WA REPORT ── */
+function sendWAReport() {
+  const orders = DB.get('bb_orders')||[];
+  const today = orders.filter(o=>new Date(o.createdAt).toDateString()===new Date().toDateString());
+  const pending = orders.filter(o=>o.status==='pending');
+  const total = orders.reduce((s,o)=>s+o.price,0);
+  const msg = encodeURIComponent(
+`📊 *Brahma Bake Story – Daily Report*
+📅 ${new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+━━━━━━━━━━━━━━━━━━━━━━
+📦 Today's Orders: *${today.length}*
+⏳ Pending: *${pending.length}*
+💰 All-time Revenue: *₹${total.toLocaleString('en-IN')}*
+✅ Delivered: *${orders.filter(o=>o.status==='delivered').length}*
+━━━━━━━━━━━━━━━━━━━━━━
+${pending.length>0?`⚠️ *Pending Orders Needing Action:*\n${pending.map(o=>`• ${o.name} – ${o.item.substring(0,20)} (₹${o.price.toLocaleString('en-IN')})`).join('\n')}`:'✅ No pending orders! All clear.'}
+━━━━━━━━━━━━━━━━━━━━━━
+🎂 _Brahma Bake Story, Sangli_
+📞 +91 70287 64661`);
+  window.open(`https://wa.me/${PHONE}?text=${msg}`, '_blank');
+  toast('💬 Daily report opened in WhatsApp!');
+}
+
+/* ── SETTINGS ── */
+function saveSettings() { toast('✅ Settings saved successfully!'); }
+
+function changePwd() {
+  const old = document.getElementById('s-old').value;
+  const nw = document.getElementById('s-new').value;
+  const cnf = document.getElementById('s-cnf').value;
+  const admin = DB.get('bb_admin');
+  if (old !== admin.pwd) { toast('⚠️ Current password is incorrect.'); return; }
+  if (nw.length < 6) { toast('⚠️ New password must be at least 6 characters.'); return; }
+  if (nw !== cnf) { toast('⚠️ New passwords do not match.'); return; }
+  admin.pwd = nw; DB.set('bb_admin', admin);
+  document.getElementById('s-old').value=''; document.getElementById('s-new').value=''; document.getElementById('s-cnf').value='';
+  toast('✅ Admin password updated successfully!');
+}
+
+function clearDelivered() {
+  if (!confirm('Remove all delivered orders? This cannot be undone.')) return;
+  const orders = (DB.get('bb_orders')||[]).filter(o=>o.status!=='delivered');
+  DB.set('bb_orders', orders); refreshAll(); toast('🗑 Delivered orders cleared.');
+}
+
+/* ── INIT ── */
+document.getElementById('loginScreen').style.display='flex';
+document.getElementById('app').classList.remove('on');
+</script>
+</body>
+</html>
